@@ -55,7 +55,7 @@ $${#eq-linear-model}
 
 For example, we can encode a factor with four levels as $\{-.6, .4, .1, .1\}$ or as $\{-.5, .5, .3, -.3\}$. 
 
-**Generating ratio data.** We generate ratio-scaled data using generalized linear modeling [@Bolker2009glm]. Specifically, we use an inverse link function $g^{-1}$ to relate the linear predictor $\ell_{ijk}$ to the location of the target distribution::  
+**Generating ratio data.** We generate ratio-scaled data using generalized linear modeling [@Bolker2009glm]. Specifically, we use an inverse link function $g^{-1}$ to relate the linear predictor $\ell_{ijk}$ to the location of the target distribution:
 $$
 Y_{ijk} \sim \mathcal{F}(location=g^{-1}(\ell_{ijk}), ...)
 $${#eq-glm-ratio}
