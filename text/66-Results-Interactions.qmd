@@ -1,5 +1,5 @@
-### Interactions under parallel main effects {#interactions}
-Let us now examine interaction effects when both coefficients $a_1$ and $a_2$ increase in parallel. In this scenario, the interpretation of an interaction effect becomes ambiguous in nonlinear models. Therefore, we refrain from labeling positive rates as Type I error rates. However, if the null hypothesis is defined in terms of the coefficients of the linear component of the model (see @eq-linear-model), following the recommendation of @Greene:2010 --- that is, $a_{12} = 0$ --- then all these values can be interpreted as Type I error rates.
+### Interactions in the presence of two main effects {#interactions}
+Let us now examine the behavior of the four methods when testing interactions as both coefficients $a_1$ and $a_2$ increase in parallel ($a_1 = a_2$), while keeping $a_{12} = 0$. In this scenario, the presence or absence of an interaction in nonlinear models may depend on the scale on which effects are defined. We therefore refrain from labeling the observed positive rates as Type I error rates. However, if we follow the recommendation of @Greene:2010 and define the null hypothesis on the scale of the linear predictor (see @eq-linear-model), that is, $H_0: a_{12} = 0$, these values can be interpreted as Type I error rates.
 
 **Ratio scales**. @fig-ratio-interaction-2 presents results for ratio scales. 
 
@@ -14,20 +14,20 @@ df <- readly_data(prefix, alpha, 0, distributions, dnames)
 #xlab <- TeX("\\text{main effect of factors }X_1\\text{ and }X_2\\text{ }(a_1 = a_2)")
 plotly_error(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 105)
 ```
-Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
-Positive rates become exceptionally high in many cases, reaching up to 100%. These results require careful interpretation. As discussed in [Section 4](#interpretation), interaction effects in nonlinear models can be interpreted in two distinct ways, and the results produced by the different methods are not always consistent with our chosen definition. We therefore examine the outcomes for each method in turn:
+Positive rates become exceptionally high in many cases, reaching up to 100%. These results require careful interpretation. As discussed in [Section 4](#interpretation), the absence of an interaction on the scale of the linear predictor does not necessarily imply its absence on the response scale. Rank transformations can further alter the structure of interaction effects. We therefore examine the results for each method in turn:
 
-- *PAR*. Positive rates are high for all non-normal distributions (with the exception of the Cauchy distribution) and increase further as sample size grows. This behavior arises because the null hypothesis for this method is defined on the scale of the response variable, rather than on the scale of the linear model.
+- *PAR*. Positive rates are high for all non-normal distributions (with the exception of the Cauchy distribution) and increase further as sample size grows. This behavior reflects the nonlinear relationship between the linear predictor and the expected responses: PAR tests for interactions on the response scale, where an interaction may be present even when $a_{12} = 0$. 
 
-- *RNK.* Positive rates increase dramatically once main effects exceed a certain magnitude. This well-known issue stems from the way rank transformations distort interaction effects (see @fig-interactions-rank), even when the underlying distributions are normal.
+- *RNK.* Positive rates increase dramatically once the main effects exceed a certain magnitude. This well-known problem arises from the distortions of interaction effects introduced by the rank transformation (see @fig-interactions-rank), which can occur even when the underlying distributions are normal.
 
-- *INT.* It performs better than RNK in continuous distributions, with rates increasing only when $a_1$ and $a_2$ become large. However, under the Poisson and binomial distributions, INT performs worse than RNK. Interestingly, INT is particularly robust under the Cauchy distribution.
+- *INT.* For continuous distributions, INT mitigates the problems observed with RNK, with positive rates increasing only when $a_1$ and $a_2$ become large. However, for Poisson and binomial distributions, INT yields higher positive rates than RNK. Interestingly, INT is particularly robust under the Cauchy distribution.
 
-- *ART.* ART maintains correct positive rates only when the population distributions are normal. For all other distributions, rates increase rapidly as effect sizes grow. Two factors may account for this behavior: (i) a lack of robustness to violations of the method’s assumptions, as also observed in our earlier experiments; and (ii) issues related to interaction interpretation. These findings confirm that ART is not scale-invariant and interprets interactions relative to the scale of the observed data.
+- *ART.* ART maintains positive rates close to the nominal significance level only for normal distributions. For all other distributions, positive rates increase rapidly as the main effects grow. Two factors may account for this behavior: (i) violations of the assumptions underlying ART's alignment mechanism, as demonstrated in our earlier experiments; and (ii) differences in the interpretation of interactions across response scales. These results highlight that ART is not invariant to nonlinear transformations of the responses and that its alignment mechanism remains dependent on the scale on which responses are measured.
 
-**Ordinal scales.** @fig-ordinal-interaction-2 presents our results for ordinal data. No method maintains low positive rates under all conditions. We note that ART consistently performs worse than PAR. INT performs worse than ART and PAR in one specific case ($a_2, a_2 = 8$ in a scale with 11 equidistant levels), but overall, it exhibits a better behavior than all other methods. Once again, the high positive rates can be partly explained by insufficient statistical robustness and ambiguities in how the methods interpret interaction effects.
+**Ordinal scales.** @fig-ordinal-interaction-2 presents our results for ordinal data. No method maintains positive rates close to the nominal significance level under all conditions. ART consistently yields higher positive rates than PAR. INT yields higher rates than both ART and PAR in one specific configuration ($a_1 = a_2 = 8$ for a scale with 11 equidistant levels), but overall, it maintains positive rates closer to the nominal significance level than the other methods. Once again, the high positive rates may reflect both limitations in the statistical robustness of the methods and differences in the interpretation of interactions on the latent and observed response scales.
 
 ::: {#fig-ordinal-interaction-2}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -38,10 +38,10 @@ dnames <- c("5 - equidistant", "5 - flexible", "7 - equidistant", "7 - flexible"
 df <- readly_data(prefix, alpha, 0, distributions, dnames)
 plotly_error(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 105)
 ```
-Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
-**Other designs.** Our findings in @fig-designs-interaction-2 further demonstrate that all methods struggle to accurately detect interactions. INT shows unusually low rates in certain configurations (e.g., $2 \times 3$ and $2 \times 2 \times 2$), suggesting potential difficulty in detecting subtle interaction effects when main effects are large. RNK displays a similar pattern for the $2 \times 2 \times 2$ design. In addition, both RNK and INT exhibit higher rates under discrete distributions, in some cases exceeding those observed for ART.
+**Other designs.** Our findings in @fig-designs-interaction-2 further demonstrate the difficulties that all four methods encounter when testing interactions in the presence of large main effects. INT yields positive rates well below the nominal significance level in certain configurations (e.g., the $2 \times 3$ and $2 \times 2 \times 2$ designs), suggesting that it may become overly conservative under these conditions. RNK displays a similar pattern for the $2 \times 2 \times 2$ design. In addition, both RNK and INT exhibit high positive rates for discrete distributions, in some cases exceeding those observed for ART.
 
 ::: {#fig-designs-interaction-2}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -53,7 +53,7 @@ df <- read_data(prefix, alpha, effectType = 0, distributions)
 df <- reshape_by_design(df, dnames)
 plotly_error_by_design(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 105)
 ```
-Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$  ($n = 20$). *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$  ($n = 20$). *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
-These results illustrate the complexity and pitfalls of interpreting interaction effects under assumption violations --- regardless of the method used.
+Overall, these results illustrate the difficulties of testing and interpreting interactions in the presence of large main effects. These difficulties arise both from limitations in the statistical robustness of the methods and from the dependence of interaction effects on the scale on which responses are analyzed. Although ART was introduced to address the distortions of interaction effects caused by the simple rank transformation, our results show that it offers no general solution to these problems. INT mitigates some of the distortions introduced by RNK, particularly for continuous distributions, but also exhibits important limitations.

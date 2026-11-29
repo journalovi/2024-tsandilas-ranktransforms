@@ -3,18 +3,18 @@ In Human-Computer Interaction (HCI) and many areas of the behavioral sciences, r
 
 The Aligned Rank Transform or ART [@higgins:1990; @Salter:1993; @wobbrock:2011] was introduced to address this problem by bridging the gap between nonparametric tests and ANOVA. Its popularity in HCI research has surged, in part due to the ARTool toolkit [@wobbrock:2011; @artool], which makes the method easy to apply. @Oppenlaender:2025 identify the paper by @wobbrock:2011 as a major milestone in HCI research, ranking it third in terms of citations in the ACM CHI Proceedings (1981-2024), behind Braun and Clark's [-@Braun:2006] article on thematic analysis and Hart and Staveland's [-@hart1988development] work on the NASA-TXL index. 
 
-However, given their substantial impact on research outcomes in our community, these widely adopted methods deserve closer scrutiny. As the first author previously argued [@tsandilas:2018], the HCI community lacks sufficient expertise to critically assess the validity of statistical techniques. Our findings suggest that the widespread use of ART largely stems from limited awareness of its underlying assumptions. Many researchers treat ART as a general-purpose nonparametric alternative when ANOVA's assumptions are violated, overlooking the fact that ART’s alignment mechanism imposes even stricter assumptions --- including linear relationships between the predictors and responses, equal variances, and continuous data.
+However, given their substantial impact on research outcomes in our community, these widely adopted methods deserve closer scrutiny. As the first author previously argued [@tsandilas:2018], the HCI community lacks sufficient expertise to critically assess the validity of statistical techniques. Our findings suggest that the widespread use of ART largely stems from limited awareness of its underlying assumptions. Many researchers treat ART as a general-purpose nonparametric alternative when ANOVA's assumptions are violated, overlooking the fact that ART’s alignment mechanism imposes even stricter assumptions --- including additive effects on the response scale, equal variances, and continuous data.
 
 Early Monte Carlo experiments in the 1990s [@Salter:1993;@Mansouri:1995] and more recent studies [@elkin:2021] suggested that ART is a robust alternative to ANOVA when normality assumptions are violated. These results have contributed to ART's reputation as a well-established method. However, other research [@luepsen:2017; @luepsen:2018] raised concerns about the robustness of the method, demonstrating that ART fails to control the Type I error rate in many scenarios, such as when data are ordinal or are drawn from skewed distributions. Unfortunately, these warnings have received little attention, and many authors continue to rely on Wobbrock et al.'s [-@wobbrock:2011] assertion that *"The ART is for use in circumstances similar to the parametric ANOVA, except that the response variable may be continuous or ordinal, and is not required to be normally distributed."*
 
 This paper aims to clarify the severity of these issues and understand the potential risks of the method. We present the results of a series of Monte Carlo experiments in which we simulate a broad spectrum of distributions, both discrete and continuous. Throughout the analysis, we pay particular attention to how the definition of the null hypothesis affects the interpretation of results. To improve clarity and reproducibility, we decompose the study into multiple focused experiments, each targeting a specific factor (e.g., sample size, experimental design, standard-deviation ratio) or outcome measure (Type I error rate, statistical power, and the precision of effect size estimates).
 
 ### Illustrative example 
-We will begin with an illustrative example to demonstrate how the aligned rank transform can lead to false positives and a significant inflation of observed effects. This example will also serve as a brief introduction to the key concepts and methods employed throughout the paper.
+We begin with an illustrative example to demonstrate how the aligned rank transform can produce false positives and substantially inflate effect size estimates. This example also serves as a brief introduction to the key concepts and methods employed throughout the paper. The experiment is hypothetical but shares characteristics with real-world experiments, such as those reported by @Fruchard:2023.
 
-Suppose a team of HCI researchers conduct an experiment to compare the performance of three user interface techniques (A, B, and C) that help users complete image editing tasks of four different difficulty levels. The experiment follows a fully balanced $4 \times 3$ within-subjects factorial design, where each participant (N = 24) performs 12 tasks in a unique order. The researchers measure the time that it takes participants to complete each task. In addition, the participants rate their perceived efficiency completing each task, using an ordinal scale with five levels: (1) *inefficient*, (2) *somewhat inefficient*, (3) *neutral*, (4) *somewhat efficient*, and (5) *efficient*.
+Suppose a team of HCI researchers conducts an experiment to compare the performance of three user interface techniques (A, B, and C) that help users complete image editing tasks of four different difficulty levels. The experiment follows a fully balanced $4 \times 3$ within-subjects factorial design, where each of the 24 participants performs 12 tasks in a unique order. The researchers measure the time participants take to complete each task. In addition, participants rate their perceived efficiency in completing each task using an ordinal scale with five levels: (1) *inefficient*, (2) *somewhat inefficient*, (3) *neutral*, (4) *somewhat efficient*, and (5) *efficient*.
 
-The following table presents the experimental results: 
+@tbl-example presents the experimental data. For a detailed documentation of the simulation process we used to generate the dataset, we refer our readers to our [supplementary materials](https://github.com/journalovi/2024-tsandilas-ranktransforms/tree/main/supplementary/examples-case-studies/1-Introduction).
 
 ::: {#tbl-example}
 ```{r, echo=FALSE, warning=FALSE}
@@ -24,12 +24,13 @@ kbl(df) %>% kable_paper(position = "center") %>% scroll_box(width = "740px", hei
 Example dataset: Time (in minutes) spent by 24 participants and their perceived efficiency (ordinal scale) for four difficulty levels and three user interface techniques. Scroll down for full results.
 :::
 
-The experiment is hypothetical but has similarities with real-world experiments, e.g., see the experiments of @Fruchard:2023. For a detailed documentation of the simulation process we used to generate the dataset, we refer our readers to our [supplementary materials](https://github.com/journalovi/2024-tsandilas-ranktransforms/tree/main/supplementary/examples-case-studies/1-Introduction).
+**Time performance.** Time measurements were randomly sampled from a population in which: (1) *Difficulty* has a large main effect; (2) *Technique* has no main effect; and (3) there is no interaction effect between the two factors. Specifically, for each difficulty level, the distribution of completion times is identical across the three techniques. Thus, the absence of the effects involving *Technique* is unambiguous and does not depend on the response scale.
 
-**Time performance.** Time measurements have been randomly sampled from a population in which: (1) *Difficulty* has a large main effect; (2) *Technique* has no main effect; and (3) there is no interaction effect between the two factors. To generate time values, we drew samples from a log-normal distribution. The log-normal distribution is often a good fit for real-world measurements that are bounded by zero and have low means but large variance [@Limbert:2001]. Task-completion times are good examples of such measurements [@Sauro:2010]. 
+To generate time values, we drew samples from log-normal distributions. The log-normal distribution is often a good fit for real-world measurements that are strictly positive and exhibit positive skewness [@Limbert:2001]. Task-completion times are good examples of such measurements [@Sauro:2010].
 
-@fig-example presents two boxplots that visually summarize the main effects observed through the experiment. We observe that differences in the overall time performance of the three techniques are not visually clear. In contrast, time performance clearly deteriorates as task difficulty increases. 
-We also observe that for the most difficult tasks (Level 4), the median time for Technique B is higher than the median time for Techniques A and B, so we may suspect that *Difficulty* interacts with *Technique*. However, since the spread of observed values is large in more difficult tasks, such differences could be the result of random noise. 
+@fig-example presents boxplots that visually summarize the effects observed in the experiment. Differences in overall time performance among the three techniques are not visually apparent. In contrast, time performance clearly deteriorates as task difficulty increases.
+
+We also observe that for the most difficult tasks (Level 4), the median time for Technique B is higher than those for Techniques A and C, suggesting a possible interaction between *Difficulty* and *Technique*. However, the spread of observed values is also much larger at higher difficulty levels. As we know from the data-generating process, these apparent differences among techniques arise from sampling variability rather than actual population effects.
 
 ::: {#fig-example}
 ```{r, echo=FALSE, warning=FALSE, fig.height=3.0, fig.width=8}
@@ -60,23 +61,25 @@ grid.arrange(p1, p2, nrow = 1, widths = c(1.5, 2.5))
 Boxplots summarizing time performance results for our illustrative example. Dots represent the mean time for each individual participant. 
 :::
 
-We opt for a multiverse analysis [@Dragicevic:2019] to analyze the data, where we conduct a repeated-measures ANOVA with four different data-transformation methods:
+We adopt a multiverse analysis approach [@Dragicevic:2019], analyzing the data using four different data transformation methods followed by repeated-measures analyses:
 
-1. *Log transformation (LOG).* Data are transformed with the logarithmic function. For our data, this is the most appropriate method as we drew samples from a log-normal distribution. 
+1. *Log transformation (LOG).* Responses are transformed using the logarithmic function. This transformation is particularly appropriate for our data because they were sampled from log-normal distributions.
 
-2. *Aligned rank transformation (ART).* Data are transformed and analyzed with the ARTool [@wobbrock:2011;@elkin:2021].
+2. *Aligned rank transformation (ART).* Responses are aligned, ranked, and analyzed using ARTool [@wobbrock:2011;@elkin:2021].
 
-3. *Pure rank transformation (RNK).* Data are transformed with the original rank transformation [@conover:1981], which does not perform any data alignment.
+3. *Simple rank transformation (RNK).* Responses are replaced by their ranks [@conover:1981], without any prior alignment.
 
-4. *Inverse normal transformation (INT).* The data are transformed by using their normal scores. This rank-based method is simple to implement and has been commonly used in some disciplines. However, it has also received criticism [@Beasley:2009].  
+4. *Inverse normal transformation (INT).* Responses are replaced by normal scores obtained by mapping their ranks to quantiles of the standard normal distribution. This rank-based method is simple to implement and has been commonly used in some disciplines. However, it has also received criticism [@Beasley:2009].
 
-For comparison, we also report the results of the regular parametric ANOVA with no transformation (*PAR*). To simplify our analysis and like @elkin:2021, we consider random intercepts but no random slopes. For example, we use the following R code to create the model for the log-transformed response: 
+For comparison, we also report the results of parametric ANOVA on the untransformed responses (*PAR*). 
+
+To simplify our analysis, and following @elkin:2021, we account for repeated measurements using linear mixed-effects models with participant-specific random intercepts but no random slopes. For example, we use the following R code to conduct an ANOVA on the log-transformed responses, with a common within-subject error term:
 
 ```{r, echo=TRUE, warning=FALSE}
 m.log <- aov(log(Time) ~ Difficulty*Technique + Error(Participant), data = df)
 ```
 
-Alternatively, we can use a linear mixed-effects model, treating the participant identifier as a random effect:
+Alternatively, we can fit a linear mixed-effects model with participant-specific random intercepts:
 
 ```{r, echo=TRUE, warning=FALSE}
 m.log <- lmer(log(Time) ~ Difficulty*Technique + (1|Participant), data = df)
@@ -91,20 +94,20 @@ The table below presents the *p*-values for the main effects of the two factors 
 | Difficulty $\times$ Technique | $.26$ | $.60$ | $.00026$ | $.83$ | $.60$ |
 : *p*-values for main and interaction effects {.sm}
 
-The disparity in findings between ART and the three alternative transformation methods is striking. ART suggests that there is strong statistical evidence for all three effects. What adds to the intrigue is the fact that ART's *p*-values for *Technique* and its interaction with *Difficulty* are orders of magnitude lower than the *p*-values obtained from all other methods. We will observe similar discrepancies if we conduct contrast tests with the ART procedure [@elkin:2021], though we leave this as an exercise for the reader.
+The disparity between the results obtained with ART and those obtained with the other methods is striking. ART suggests that there is strong statistical evidence for all three effects, yielding *p*-values for *Technique* and its interaction with *Difficulty* that are several orders of magnitude smaller than those obtained with the other methods. However, we know from the data-generating process that neither of these two effects exists in the population. ART thus produces two false positives, despite reporting seemingly strong statistical evidence against the corresponding null hypotheses. Similar discrepancies can be observed when conducting contrast tests using ART-C [@elkin:2021].
 
-We also examine effect size measures, which are commonly reported in scientific papers. The table below presents results for partial $\eta^2$, which describes the ratio of variance explained by a variable or an interaction: 
+We also examine effect size measures, which are commonly reported in scientific papers using ART. The table below presents estimates of partial $\eta^2$, which measures the magnitude of an effect relative to the error variation associated with that effect. We report one-sided 95% confidence intervals, focusing on the lower confidence bounds of the estimated effect sizes. 
 
 |        | PAR  | LOG  | ART | RNK | INT |
 |--------|------|------|-----|-----|-----|
 | Difficulty  | $.40\ [.32, 1.0]$  | $.65\ [.60, 1.0]$  |  $.60\ [.54, 1.0]$ | $.63\ [.58, 1.0]$ | $.64\ [.59, 1.0]$  |
 | Technique   | $.01\ [.00, 1.0]$ | $.003\ [.00, 1.0]$  | $.07\ [.02, 1.0]$ | $.004\ [.00, 1.0]$ | $.002\ [.00, 1.0]$ |
 | Difficulty $\times$ Technique | $.03\ [.00, 1.0]$ | $.02\ [.00, 1.0]$  | $.10\ [.03, 1.0]$| $.01\ [.00, 1.0]$| $.02\ [.00, 1.0]$ |
-: partial $\eta^2$ and its 95\% confidence interval {.sm}
+: partial $\eta^2$ and one-sided 95\% confidence intervals, where the upper bound is fixed to $1.0$ {.sm}
 
-We observe that ART exaggerates both the effect of *Technique* and its interaction with *Difficulty*. 
+Although effect size estimates are generally not directly comparable across different transformations, the population effects involving *Technique* are absent by construction. Nevertheless, ART produces substantially larger effect size estimates for both *Technique* and its interaction with *Difficulty*, giving a misleading impression of the magnitude of these nonexistent effects.
 
-**Perceived efficiency.**  The perceived efficiency ratings were randomly sampled from a population with no main effect on any of the two factors and no interaction effect. @fig-example-ordinal shows that participants' ratings are concentrated at the higher end of the scale but with no clear trends. 
+**Perceived efficiency.** Perceived efficiency ratings were randomly sampled from a population with no main effects and no interaction effect. Thus, the population distribution of ratings is identical across all experimental conditions. @fig-example-ordinal shows that participants' ratings are concentrated at the higher end of the scale, with no clear trends across conditions.
 
 ::: {#fig-example-ordinal}
 ```{r, echo=FALSE, warning=FALSE, fig.height=2.7, fig.width=8}
@@ -133,7 +136,7 @@ grid.arrange(p3, p4, nrow = 1, widths = c(3, 3))
 Boxplots summarizing the results on efficiency as perceived by participants. Circles represent the mean rating of each individual participant. 
 :::
 
-For our analysis, we compare the results of PAR, ART, RNK, and INT, since LOG is not relevant for this type of data. We also report the results of the Friedman test [@Friedman] for each factor, where we first aggregate the data by taking the mean over the other factor. Results are as follows:  
+For our analysis, we compare the results of PAR, ART, RNK, and INT, since a log transformation is not appropriate for these ordinal responses. We also report the results of the Friedman test [@Friedman] for each factor, after aggregating each participant's ratings by taking the mean over the levels of the other factor. Results are as follows:  
 
 |        | PAR  | ART | RNK | INT | Friedman Test |
 |--------|------|-----|-----|-----|-----|
@@ -142,20 +145,20 @@ For our analysis, we compare the results of PAR, ART, RNK, and INT, since LOG is
 | Difficulty $\times$ Technique | $.56$ | $.00055$ | $.33$ | $.43$ | |
 : *p*-values for main and interaction effects {.sm}
 
-ART's *p*-values for all three effects are surprisingly low, while no other method shows any substantial evidence for such effects. We also present the methods' effect size estimates:
+Despite the absence of any experimental effects in the population, ART produces very small *p*-values for both main effects and their interaction, yielding three false positives. None of the other methods shows any substantial evidence for such effects. We also examine the effect size estimates obtained with the different methods:
 
 |        | PAR  | ART | RNK | INT |
 |--------|------|-----|-----|-----|
 | Difficulty  | $.01\ [.00, 1.0]$  | $.08\ [.03, 1.0]$  |  $.009\ [.00, 1.0]$ | $.009\ [.00, 1.0]$ |
 | Technique   | $.003\ [.00, 1.0]$ | $.07\ [.02, 1.0]$  | $.0009\ [.00, 1.0]$ | $.002\ [.00, 1.0]$ |
 | Difficulty $\times$ Technique | $.02\ [.00, 1.0]$ | $.09\ [.03, 1.0]$  | $.03\ [.00, 1.0]$| $.02\ [.00, 1.0]$|
-: partial $\eta^2$ and its 95\% confidence interval {.sm}
+: partial $\eta^2$ and one-sided 95\% confidence intervals, where the upper bound is fixed to $1.0$ {.sm}
 
-As we demonstrate in this paper, such discrepancies stem from ART's inability to handle discrete distributions, and unfortunately, the issue becomes more pronounced with larger sample sizes. @luepsen:2017 previously warned researchers about this problem, but his warnings have largely been ignored.
+As we demonstrate in this paper, these discrepancies stem from fundamental limitations of ART's alignment mechanism when applied to discrete responses. Particularly concerning is that increasing the sample size exacerbates the inflation of Type I error rates. @luepsen:2017 previously warned researchers about ART's poor performance for discrete distributions, but these warnings have received little attention within the HCI community.
 
 ### Overview
-The results from the above example are not simply due to random patterns in the data, but can be explained by considering the strict assumptions of ART's alignment procedure. We show that ART’s error inflation is systematic across a range of distributions that deviate from normality, including both continuous and discrete cases.
+The failures illustrated by the above examples are not isolated occurrences attributable to an unfortunate realization of random data. Rather, they reflect fundamental limitations of ART's alignment mechanism, which relies on restrictive assumptions about how experimental effects influence response distributions. We explain how violations of these assumptions prevent ART from successfully isolating the effects of interest and lead to systematic confounding of effects. Through an extensive series of Monte Carlo experiments, we demonstrate that ART can severely inflate Type I error rates across a range of common continuous and discrete distributions, even when the absence of the tested effects is unambiguous and independent of the choice of response scale.
 
-The paper is structured as follows. [Section 2](#background) introduces nonparametric tests and rank transformations, and explains how ART is constructed. It also provides a summary of previous experimental results regarding the robustness of ART and other related rank-based procedures, along with a survey of recent studies using ART. [Section 3](#assumptions) clarifies the method's distributional assumptions. [Section 4](#interpretation) investigates issues regarding the definition of the null hypothesis and the interpretation of main and interaction effects. [Section 5](#methodology) outlines our experimental methodology, while [Section 6](#findings) presents our findings. [Section 7](#casestudies) revisits results of previous studies employing ART and  illustrates how its application can lead to erroneous conclusions. [Section 8](#recommendations) offers recommendations for researchers. Finally, [Section 9](#conclusions) concludes the paper.
+The paper is structured as follows. [Section 2](#background) introduces nonparametric tests and rank transformations, and explains how ART is constructed. It also reviews previous experimental findings on the robustness of ART and related rank-based procedures, along with a survey of recent studies using ART. [Section 3](#assumptions) clarifies the method's distributional assumptions. [Section 4](#interpretation) investigates issues concerning the definition of the null hypothesis and the interpretation of main and interaction effects. [Section 5](#methodology) describes our experimental methodology, while [Section 6](#findings) presents our findings. [Section 7](#casestudies) revisits results of previously published studies employing ART and illustrates how its application can lead to erroneous conclusions. [Section 8](#recommendations) offers recommendations for researchers, and [Section 9](#conclusions) summarizes our conclusions.
 
-In addition to the main sections of the paper, we provide an appendix (see [Appendix I](appendix_I.html)) with results from additional Monte Carlo experiments.
+The paper is complemented by two appendices. [Appendix I](appendix_I.html) presents results from additional Monte Carlo experiments, while [Appendix II](appendix_II.html) provides mathematical details concerning the definition of experimental effects and the statistical models used in our simulations.

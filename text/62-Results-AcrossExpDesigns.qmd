@@ -1,11 +1,11 @@
-### Type I errors across experimental designs {#extra}
-We examine the generalizability of the preceding results across alternative experimental designs involving two or three factors. We assess five of the six ratio-scale distributions considered earlier, excluding the Cauchy distribution and replacing it with a 5-level ordinal scale with flexible thresholds. 
+### Type I error rates across experimental designs {#extra}
+We assess the generalizability of the preceding results across alternative experimental designs involving two or three factors. We consider the same ratio-scale distributions as before, except for the Cauchy distribution, which we replace with a 5-level ordinal scale with flexible thresholds.
 
-For all three-factor designs, we set $a_3 = 0$, as well as $a_{13} = 0$, $a_{23} = 0$, and $a_{123} = 0$; thus all effects involving the third factor are null.   
+For the three-factor designs, we set $a_3 = a_{13} = a_{23} = a_{123} = 0$, so that all effects involving the third factor are null.
 
-**Main effects**. @fig-designs-main illustrates Type I error rates for the main effect of $X_2$ while varying the magnitude of the main effect of $X_1$, focusing on $n = 20$. RNK and INT consistently maintain error rates close to $5\%$, with the exception of the Poisson distribution, for which error rates become low in the two within-subjects designs (particularly for INT). Similarly, PAR generally maintains error rates near $5\%$, but they drop to notably low levels for certain combinations of designs ($2 \times 2 \times 2$ and $3 \times 3 \times 3$ within subjects) and distributions (log-normal and exponential). 
+**Main effects**. @fig-designs-main presents Type I error rates for the main effect of $X_2$ as the magnitude of the main effect of $X_1$ increases, with $n = 20$. RNK and INT consistently maintain error rates close to $5%$, except for the Poisson distribution, for which error rates fall below the nominal significance level in the two within-subjects designs, particularly for INT. Similarly, PAR generally maintains error rates close to $5%$ but becomes overly conservative for log-normal and exponential distributions in the $2 \times 2 \times 2$ and $3 \times 3 \times 3$ within-subjects designs.
 
-In contrast, ART inflates error rates across all non-normal distributions, with the extent of inflation varying by design. For example, ART performs particularly poorly for the ordinal scale when applied to the $2 \times 2 \times 2$ and $3 \times 3 \times 3$ designs. In these designs, we also observe inflated error rates for log-normal data, even when $a_1 = 0$. 
+In contrast, ART inflates Type I error rates across all tested non-normal distributions, although the extent of inflation varies across designs. For example, ART performs particularly poorly for ordinal data in the $2 \times 2 \times 2$ and $3 \times 3 \times 3$ within-subjects designs. In these designs, we also observe inflated error rates for log-normal data, even when $a_1 = 0$.
 
 ::: {#fig-designs-main}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -20,15 +20,16 @@ df <- reshape_by_design(df, dnames)
 
 plotly_error_by_design(df, xlab = "magnitude of main effect", var = "rateX2", xvar = "effectX1", max = 101)
 ```
-Type I error rates ($\alpha = .05$) for the **main effect of $X_2$** as a function of the magnitude $a_1$ of the main effect of $X_1$ ($n = 20$)
+Type I error rates ($\alpha = .05$) for the **main effect of $X_2$** as a function of the magnitude $a_1$ of the main effect of $X_1$ ($n = 20$).
 :::
 
-**Interaction effects**. @fig-designs-interaction-1 displays Type I error rates for the interaction effect $X_1 \times X_2$ while varying the effect of $X_1$ ($n = 20$). We observe consistent trends in line with our previous findings. For additional insights, we direct readers to our raw experimental data, which demonstrate that these trends persist across other interaction terms, namely $X_1 \times X_3$, $X_2 \times X_3$, and $X_1 \times X_2 \times X_3$, within the two 3-factor designs.
+**Interaction effects**. @fig-designs-interaction-1 presents Type I error rates for the interaction $X_1 \times X_2$ as the magnitude of the main effect of $X_1$ increases ($n = 20$). The observed patterns are consistent with our previous findings. Readers can consult the complete simulation results in our [supplementary materials](https://github.com/journalovi/2024-tsandilas-ranktransforms/tree/main/supplementary/experiments-results) to observe similar patterns for the other interaction terms ($X_1 \times X_3$, $X_2 \times X_3$, and $X_1 \times X_2 \times X_3$) in the two three-factor designs.
 
 ::: {#fig-designs-interaction-1}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
 plotly_error_by_design(df, xlab = "magnitude of main effect", var = "rateX1X2", xvar = "effectX1", max = 101)
 ```
-Type I error rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitude $a_1$ of the main effect of $X_1$ ($n = 20$) 
+Type I error rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitude $a_1$ of the main effect of $X_1$ ($n = 20$).
 :::
 
+These results demonstrate that ART's problems are not specific to a particular experimental design but arise across between-subjects, within-subjects, and mixed designs involving two or three factors.

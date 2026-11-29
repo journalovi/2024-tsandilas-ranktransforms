@@ -127,28 +127,28 @@ $$
 $$
 where $s_k \sim \mathcal{N}(0, \sigma_s^2)$. Our goal is to determine $\mu$ such as the expected value of the response equals a pre-specified target value $E[Y_{ijk}] = M$.
 
-To simplify notation, we define the fixed-effects component
+To simplify notation, we define the fixed-effects component:
 $$\phi_{ij} = a_1 x_{1i} + a_2 x_{2j} + a_{12} x_{1i} x_{2j}$$
 
-so that
+so that:
 
 $$ 
 \ell_{ijk} = \mu + s_k + \phi_{ij}
 $$
 
-**A useful identity.** Let $X$ be a continuous random variable with probability density function $f_X(x)$. For any function $g$, its expectation is defined as
+**A useful identity.** Let $X$ be a continuous random variable with probability density function $f_X(x)$. For any function $g$, its expectation is defined as:
 
 $$
 E[g(X)] = \int\limits_{-\infty}^\infty g(x) f_X(x) dx
 $$
 
-If $g(x) = e^x$, then
+If $g(x) = e^x$, then:
 
 $$
 E[e^X] = \int\limits_{-\infty}^\infty e^x f_X(x) dx
 $$
 
-When $X \sim \mathcal{N}(0, \sigma^2)$, substituting the normal probability density function yields
+When $X \sim \mathcal{N}(0, \sigma^2)$, substituting the normal probability density function yields:
 
 $$
 E[e^X] = \int\limits_{-\infty}^\infty e^x \frac{1}{\sqrt{2 \pi \sigma^2}} e^{-\frac{x^2}{2\sigma^2}} dx = e^{\frac{1}{2}\sigma^2}
@@ -158,16 +158,22 @@ $$ {#eq-useful}
 When responses are log-normally distributed, 
 
 $$
+Y_{ijk}\mid s_k \sim \mathcal{LogN}(\ell_{ijk}, \sigma^2) 
+$$
+
+This implies:
+
+$$
 \begin{aligned}
 log(Y_{ijk}) = \ell_{ijk} + \varepsilon_{ijk},
 \qquad \varepsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)
 \end{aligned} 
 $$
 
-so that
+From this, we derive:
 
 $$ 
-Y_{ijk} = e^{\ell_{ijk} + \varepsilon_{ijk}} = e^{\mu + s_k + e_{ij} + \varepsilon_{ijk}} = e^{\mu} \cdot e^{\phi_{ij}} \cdot e^{s_k} \cdot e^{\varepsilon_{ijk}} 
+Y_{ijk} = e^{\ell_{ijk} + \varepsilon_{ijk}} = e^{\mu + s_k + \phi_{ij} + \varepsilon_{ijk}} = e^{\mu} \cdot e^{\phi_{ij}} \cdot e^{s_k} \cdot e^{\varepsilon_{ijk}} 
 $$
 
 Taking expectations and using independence of components,
@@ -176,13 +182,13 @@ $$
 E[Y_{ijk}] = e^\mu \cdot E[e^{\phi_{ij}}] \cdot E[e^{s_k}] \cdot E[e^{\varepsilon_{ijk}}] = M   
 $$
 
-Solving for $\mu$ gives
+Solving for $\mu$ gives:
 
 $$
 \mu = log\ M - log\ E[e^{\phi_{ij}}] - log\ E[e^{s_k}] - log\ E[e^{\varepsilon_{ijk}}]
 $$
 
-Because $s_k \sim \mathcal{N}(0, \sigma_s^2)$ and $\epsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)$, @eq-useful implies
+Because $s_k \sim \mathcal{N}(0, \sigma_s^2)$ and $\epsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)$, @eq-useful implies:
 
 $$
 \begin{aligned}
@@ -206,16 +212,16 @@ $$ {#eq-mu-lognornal}
 For exponential responses with a log link,
 
 $$
-Y_{ijk} \sim \text{Exp}(\lambda_{ijk} = e^{-\ell_{ijk}})
+Y_{ijk}\mid s_k \sim \text{Exp}(\lambda_{ijk} = e^{-\ell_{ijk}})
 $$
 
-The expected value is
+The expected value is:
 
 $$
 E[Y_{ijk}] = E[1/\lambda_{ijk}] = E[e^{\ell_{ijk}}]  =  e^{\mu} \cdot E[e^{\phi_{ij}}] \cdot E[e^{s_k}]
 $$
 
-which, as before, it leads to the solution
+which, as before, it leads to the solution:
 
 $$
 \mu = log\ M - log(\frac{1}{m_1 m_2} \sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2} e^{\phi_{ij}}) - \frac{1}{2}\sigma_s^2
@@ -224,10 +230,10 @@ $$ {#eq-mu-exp}
 ### Poisson model
 For Poisson responses with a log link,
 $$
-Y_{ijk} \sim \mathcal{Pois}(\lambda_{ijk} = e^{\ell_{ijk}})
+Y_{ijk}\mid s_k \sim \mathcal{Pois}(\lambda_{ijk} = e^{\ell_{ijk}})
 $$
 
-The expected value is
+The expected value is:
 
 $$
 E[Y_{ijk}] = E[\lambda_{ijk}] = E[e^{\ell_{ijk}}]  =  e^{\mu} \cdot E[e^{\phi_{ij}}] \cdot E[e^{s_k}]
@@ -241,10 +247,10 @@ $$ {#eq-mu-poisson}
 For binomial responses with a logit link,
 
 $$
-Y_{ijk} \sim \mathcal{B}(\kappa, p_{ijk} = \frac{1}{1 + e^{-\ell_{ijk}}})
+Y_{ijk}\mid s_k \sim \mathcal{B}(\kappa, p_{ijk} = \frac{1}{1 + e^{-\ell_{ijk}}})
 $$
 
-The expected value is now
+The expected value is now:
 
 $$E[Y_{ijk}] = \kappa \cdot E[p_{ijk}] = 
 \frac{\kappa}{m_1 m_2} \sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2}
@@ -255,7 +261,7 @@ $$E[Y_{ijk}] = \kappa \cdot E[p_{ijk}] =
 e^{-\frac{s^2}{2\sigma_s^2}}\, ds
 = M
 $$ {#eq-mu-binomial}
-because we cannot separate the sums from the integral. As no close form exists to analytically derive $\mu$, we create the function
+because we cannot separate the sums from the integral. As no close form exists to analytically derive $\mu$, we create the function:
 
 $$F(\mu) = \frac{\kappa}{m_1 m_2} \sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2}
 \int_{-\infty}^{\infty}
@@ -268,15 +274,44 @@ e^{-\frac{s^2}{2\sigma_s^2}}\, ds
 and numerically find its root using R's ``uniroot()`` function.
 
 ### Cauchy model
-Since the Cauchy distribution has no finite mean, we target the median instead:
-
-$$\text{Median}(Y_{ijk}) = \ell_{ijk} = \mu + \phi_{ij} = M$$
-
-Because our coding is centered, $\sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2} \phi_{ij} = 0$. Therefore,
+For Cauchy responses with an identity link for the location parameter,
 
 $$
-\mu  = M
+Y_{ijk}\mid s_k \sim \operatorname{Cauchy}(x_{0,ijk} = \ell_{ijk},\gamma)
 $$
+where $x_{0,ijk}$ and $\gamma$ are the location and scale parameters, respectively. Since the median of a Cauchy distribution equals its location parameter, the conditional median is:
+
+$$\text{Median}(Y_{ijk} | s_k) = \ell_{ijk} = \mu + s_k + \phi_{ij}$$
+
+To obtain the marginal median for each condition, we integrate over the distribution of the subject random effects. Equivalently, we can express the response as:
+
+$$Y_{ijk}=\mu+\phi_{ij}+s_k+\varepsilon_{ijk}$$
+where $\varepsilon_{ijk}\sim\operatorname{Cauchy}(0,\gamma)$ is independent of $s_k$.
+
+Both $s_k\sim\mathcal N(0,\sigma_s^2)$ and $\varepsilon_{ijk}$ have distributions symmetric around zero. Their sum is therefore also symmetric around zero and has median zero. Consequently, the condition-specific marginal median is:
+
+$$\operatorname{Median}(Y_{ijk}) = \mu+\phi_{ij}$$
+
+Thus, although subject random effects contribute to the variability of the responses, they do not affect the condition-specific marginal medians.
+
+Averaging these medians across all conditions gives:
+$$
+M=\frac{1}{m_1m_2}
+\sum_{i=1}^{m_1}\sum_{j=1}^{m_2}
+\operatorname{Median}(Y_{ijk})=\frac{1}{m_1m_2}
+\sum_{i=1}^{m_1}\sum_{j=1}^{m_2}
+(\mu+\phi_{ij}) = \mu+\frac{1}{m_1m_2} \sum_{i=1}^{m_1}\sum_{j=1}^{m_2}\phi_{ij}
+$$
+
+Because our factor coding is centered,
+
+$$\sum_{i=1}^{m_1}\sum_{j=1}^{m_2}\phi_{ij}=0$$
+
+Therefore,
+
+$$\mu=M$$
+
+Note that this calibration targets the average of the condition-specific marginal medians, which is not necessarily equal to the median of the pooled response distribution.
 
 ## References {.unnumbered}
 

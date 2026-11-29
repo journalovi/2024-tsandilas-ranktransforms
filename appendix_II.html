@@ -238,20 +238,20 @@ Y = d\ \ \text{if}\ \ \tau_{d-1} &lt; Y^* \leq \tau_d,
 <p><span class="math display">\[
 \ell_{ijk} = \mu + s_k + a_1 x_{1i} + a_2 x_{2j} + a_{12} x_{1i} x_{2j}
 \]</span> where <span class="math inline">\(s_k \sim \mathcal{N}(0, \sigma_s^2)\)</span>. Our goal is to determine <span class="math inline">\(\mu\)</span> such as the expected value of the response equals a pre-specified target value <span class="math inline">\(E[Y_{ijk}] = M\)</span>.</p>
-<p>To simplify notation, we define the fixed-effects component <span class="math display">\[\phi_{ij} = a_1 x_{1i} + a_2 x_{2j} + a_{12} x_{1i} x_{2j}\]</span></p>
-<p>so that</p>
+<p>To simplify notation, we define the fixed-effects component: <span class="math display">\[\phi_{ij} = a_1 x_{1i} + a_2 x_{2j} + a_{12} x_{1i} x_{2j}\]</span></p>
+<p>so that:</p>
 <p><span class="math display">\[
 \ell_{ijk} = \mu + s_k + \phi_{ij}
 \]</span></p>
-<p><strong>A useful identity.</strong> Let <span class="math inline">\(X\)</span> be a continuous random variable with probability density function <span class="math inline">\(f_X(x)\)</span>. For any function <span class="math inline">\(g\)</span>, its expectation is defined as</p>
+<p><strong>A useful identity.</strong> Let <span class="math inline">\(X\)</span> be a continuous random variable with probability density function <span class="math inline">\(f_X(x)\)</span>. For any function <span class="math inline">\(g\)</span>, its expectation is defined as:</p>
 <p><span class="math display">\[
 E[g(X)] = \int\limits_{-\infty}^\infty g(x) f_X(x) dx
 \]</span></p>
-<p>If <span class="math inline">\(g(x) = e^x\)</span>, then</p>
+<p>If <span class="math inline">\(g(x) = e^x\)</span>, then:</p>
 <p><span class="math display">\[
 E[e^X] = \int\limits_{-\infty}^\infty e^x f_X(x) dx
 \]</span></p>
-<p>When <span class="math inline">\(X \sim \mathcal{N}(0, \sigma^2)\)</span>, substituting the normal probability density function yields</p>
+<p>When <span class="math inline">\(X \sim \mathcal{N}(0, \sigma^2)\)</span>, substituting the normal probability density function yields:</p>
 <p><span id="eq-useful"><span class="math display">\[
 E[e^X] = \int\limits_{-\infty}^\infty e^x \frac{1}{\sqrt{2 \pi \sigma^2}} e^{-\frac{x^2}{2\sigma^2}} dx = e^{\frac{1}{2}\sigma^2}
 \tag{1}\]</span></span></p>
@@ -259,24 +259,28 @@ E[e^X] = \int\limits_{-\infty}^\infty e^x \frac{1}{\sqrt{2 \pi \sigma^2}} e^{-\f
 <h3 class="anchored" data-anchor-id="log-normal-model">Log-normal model</h3>
 <p>When responses are log-normally distributed,</p>
 <p><span class="math display">\[
+Y_{ijk}\mid s_k \sim \mathcal{LogN}(\ell_{ijk}, \sigma^2)
+\]</span></p>
+<p>This implies:</p>
+<p><span class="math display">\[
 \begin{aligned}
 log(Y_{ijk}) = \ell_{ijk} + \varepsilon_{ijk},
 \qquad \varepsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)
 \end{aligned}
 \]</span></p>
-<p>so that</p>
+<p>From this, we derive:</p>
 <p><span class="math display">\[
-Y_{ijk} = e^{\ell_{ijk} + \varepsilon_{ijk}} = e^{\mu + s_k + e_{ij} + \varepsilon_{ijk}} = e^{\mu} \cdot e^{\phi_{ij}} \cdot e^{s_k} \cdot e^{\varepsilon_{ijk}}
+Y_{ijk} = e^{\ell_{ijk} + \varepsilon_{ijk}} = e^{\mu + s_k + \phi_{ij} + \varepsilon_{ijk}} = e^{\mu} \cdot e^{\phi_{ij}} \cdot e^{s_k} \cdot e^{\varepsilon_{ijk}}
 \]</span></p>
 <p>Taking expectations and using independence of components,</p>
 <p><span class="math display">\[
 E[Y_{ijk}] = e^\mu \cdot E[e^{\phi_{ij}}] \cdot E[e^{s_k}] \cdot E[e^{\varepsilon_{ijk}}] = M   
 \]</span></p>
-<p>Solving for <span class="math inline">\(\mu\)</span> gives</p>
+<p>Solving for <span class="math inline">\(\mu\)</span> gives:</p>
 <p><span class="math display">\[
 \mu = log\ M - log\ E[e^{\phi_{ij}}] - log\ E[e^{s_k}] - log\ E[e^{\varepsilon_{ijk}}]
 \]</span></p>
-<p>Because <span class="math inline">\(s_k \sim \mathcal{N}(0, \sigma_s^2)\)</span> and <span class="math inline">\(\epsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)\)</span>, <a href="#eq-useful" class="quarto-xref">Equation&nbsp;1</a> implies</p>
+<p>Because <span class="math inline">\(s_k \sim \mathcal{N}(0, \sigma_s^2)\)</span> and <span class="math inline">\(\epsilon_{ijk} \sim \mathcal{N}(0, \sigma^2)\)</span>, <a href="#eq-useful" class="quarto-xref">Equation&nbsp;1</a> implies:</p>
 <p><span class="math display">\[
 \begin{aligned}
 E[e^{s_k}] = e^{\frac{1}{2}\sigma_s^2},
@@ -294,13 +298,13 @@ E[e^{s_k}] = e^{\frac{1}{2}\sigma_s^2},
 <h3 class="anchored" data-anchor-id="exponential-model">Exponential model</h3>
 <p>For exponential responses with a log link,</p>
 <p><span class="math display">\[
-Y_{ijk} \sim \text{Exp}(\lambda_{ijk} = e^{-\ell_{ijk}})
+Y_{ijk}\mid s_k \sim \text{Exp}(\lambda_{ijk} = e^{-\ell_{ijk}})
 \]</span></p>
-<p>The expected value is</p>
+<p>The expected value is:</p>
 <p><span class="math display">\[
 E[Y_{ijk}] = E[1/\lambda_{ijk}] = E[e^{\ell_{ijk}}]  =  e^{\mu} \cdot E[e^{\phi_{ij}}] \cdot E[e^{s_k}]
 \]</span></p>
-<p>which, as before, it leads to the solution</p>
+<p>which, as before, it leads to the solution:</p>
 <p><span id="eq-mu-exp"><span class="math display">\[
 \mu = log\ M - log(\frac{1}{m_1 m_2} \sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2} e^{\phi_{ij}}) - \frac{1}{2}\sigma_s^2
 \tag{3}\]</span></span></p>
@@ -308,9 +312,9 @@ E[Y_{ijk}] = E[1/\lambda_{ijk}] = E[e^{\ell_{ijk}}]  =  e^{\mu} \cdot E[e^{\phi_
 <section id="poisson-model" class="level3">
 <h3 class="anchored" data-anchor-id="poisson-model">Poisson model</h3>
 <p>For Poisson responses with a log link, <span class="math display">\[
-Y_{ijk} \sim \mathcal{Pois}(\lambda_{ijk} = e^{\ell_{ijk}})
+Y_{ijk}\mid s_k \sim \mathcal{Pois}(\lambda_{ijk} = e^{\ell_{ijk}})
 \]</span></p>
-<p>The expected value is</p>
+<p>The expected value is:</p>
 <p><span class="math display">\[
 E[Y_{ijk}] = E[\lambda_{ijk}] = E[e^{\ell_{ijk}}]  =  e^{\mu} \cdot E[e^{\phi_{ij}}] \cdot E[e^{s_k}]
 \]</span> which leads to the same solution as for the exponential distribution: <span id="eq-mu-poisson"><span class="math display">\[
@@ -321,9 +325,9 @@ E[Y_{ijk}] = E[\lambda_{ijk}] = E[e^{\ell_{ijk}}]  =  e^{\mu} \cdot E[e^{\phi_{i
 <h3 class="anchored" data-anchor-id="binomial-model">Binomial model</h3>
 <p>For binomial responses with a logit link,</p>
 <p><span class="math display">\[
-Y_{ijk} \sim \mathcal{B}(\kappa, p_{ijk} = \frac{1}{1 + e^{-\ell_{ijk}}})
+Y_{ijk}\mid s_k \sim \mathcal{B}(\kappa, p_{ijk} = \frac{1}{1 + e^{-\ell_{ijk}}})
 \]</span></p>
-<p>The expected value is now</p>
+<p>The expected value is now:</p>
 <p><span id="eq-mu-binomial"><span class="math display">\[E[Y_{ijk}] = \kappa \cdot E[p_{ijk}] =
 \frac{\kappa}{m_1 m_2} \sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2}
 \int_{-\infty}^{\infty}
@@ -332,7 +336,7 @@ Y_{ijk} \sim \mathcal{B}(\kappa, p_{ijk} = \frac{1}{1 + e^{-\ell_{ijk}}})
 \frac{1}{\sqrt{2\pi}\sigma_s}
 e^{-\frac{s^2}{2\sigma_s^2}}\, ds
 = M
-\tag{5}\]</span></span> because we cannot separate the sums from the integral. As no close form exists to analytically derive <span class="math inline">\(\mu\)</span>, we create the function</p>
+\tag{5}\]</span></span> because we cannot separate the sums from the integral. As no close form exists to analytically derive <span class="math inline">\(\mu\)</span>, we create the function:</p>
 <p><span class="math display">\[F(\mu) = \frac{\kappa}{m_1 m_2} \sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2}
 \int_{-\infty}^{\infty}
 \frac{1}{1 + e^{-(\mu + \phi_{ij} + s)}}
@@ -344,12 +348,28 @@ e^{-\frac{s^2}{2\sigma_s^2}}\, ds
 </section>
 <section id="cauchy-model" class="level3">
 <h3 class="anchored" data-anchor-id="cauchy-model">Cauchy model</h3>
-<p>Since the Cauchy distribution has no finite mean, we target the median instead:</p>
-<p><span class="math display">\[\text{Median}(Y_{ijk}) = \ell_{ijk} = \mu + \phi_{ij} = M\]</span></p>
-<p>Because our coding is centered, <span class="math inline">\(\sum\limits_{i=1}^{m_1}\sum\limits_{j=1}^{m_2} \phi_{ij} = 0\)</span>. Therefore,</p>
+<p>For Cauchy responses with an identity link for the location parameter,</p>
 <p><span class="math display">\[
-\mu  = M
+Y_{ijk}\mid s_k \sim \operatorname{Cauchy}(x_{0,ijk} = \ell_{ijk},\gamma)
+\]</span> where <span class="math inline">\(x_{0,ijk}\)</span> and <span class="math inline">\(\gamma\)</span> are the location and scale parameters, respectively. Since the median of a Cauchy distribution equals its location parameter, the conditional median is:</p>
+<p><span class="math display">\[\text{Median}(Y_{ijk} | s_k) = \ell_{ijk} = \mu + s_k + \phi_{ij}\]</span></p>
+<p>To obtain the marginal median for each condition, we integrate over the distribution of the subject random effects. Equivalently, we can express the response as:</p>
+<p><span class="math display">\[Y_{ijk}=\mu+\phi_{ij}+s_k+\varepsilon_{ijk}\]</span> where <span class="math inline">\(\varepsilon_{ijk}\sim\operatorname{Cauchy}(0,\gamma)\)</span> is independent of <span class="math inline">\(s_k\)</span>.</p>
+<p>Both <span class="math inline">\(s_k\sim\mathcal N(0,\sigma_s^2)\)</span> and <span class="math inline">\(\varepsilon_{ijk}\)</span> have distributions symmetric around zero. Their sum is therefore also symmetric around zero and has median zero. Consequently, the condition-specific marginal median is:</p>
+<p><span class="math display">\[\operatorname{Median}(Y_{ijk}) = \mu+\phi_{ij}\]</span></p>
+<p>Thus, although subject random effects contribute to the variability of the responses, they do not affect the condition-specific marginal medians.</p>
+<p>Averaging these medians across all conditions gives: <span class="math display">\[
+M=\frac{1}{m_1m_2}
+\sum_{i=1}^{m_1}\sum_{j=1}^{m_2}
+\operatorname{Median}(Y_{ijk})=\frac{1}{m_1m_2}
+\sum_{i=1}^{m_1}\sum_{j=1}^{m_2}
+(\mu+\phi_{ij}) = \mu+\frac{1}{m_1m_2} \sum_{i=1}^{m_1}\sum_{j=1}^{m_2}\phi_{ij}
 \]</span></p>
+<p>Because our factor coding is centered,</p>
+<p><span class="math display">\[\sum_{i=1}^{m_1}\sum_{j=1}^{m_2}\phi_{ij}=0\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[\mu=M\]</span></p>
+<p>Note that this calibration targets the average of the condition-specific marginal medians, which is not necessarily equal to the median of the pooled response distribution.</p>
 </section>
 </section>
 <section id="references" class="level2 unnumbered">

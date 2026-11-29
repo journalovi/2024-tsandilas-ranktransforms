@@ -1,29 +1,26 @@
 
 ## Experimental method {#methodology}
-We can now detail our experimental method. We evaluate the standard parametric approach (*PAR*) and the three rank-transformation methods (*RNK*, *INT*, and *ART*) that we introduced earlier. We conduct a series of Monte Carlo experiments that assess their performance under a variety of experimental configurations.
+We can now detail our experimental method. We evaluate the standard parametric approach (PAR) and the three rank-transformation methods (RNK, INT, and ART) that we introduced earlier. We conduct a series of Monte Carlo experiments that assess their performance under a variety of experimental configurations.
 
 **Distributions.** We evaluate both *ratio* and *ordinal* data, drawn from the following distributions: 
 
 1. *Normal distribution* $\mathcal{N}(\mu, \sigma^2)$, where $\mu$ is its mean and $\sigma$ is its standard deviation. For most experiments where variances are equal, we set $\sigma = 1$.
 2. *Log-normal distribution* $\mathcal{LogN}(\mu, \sigma^2)$, where $\mu$ is its mean and $\sigma$ is its standard deviation at the logarithmic scale. The log-normal distribution is a good model for various measures bounded by zero, such as task-completion times. We set $\sigma = 1$ in our main experiments but evaluate a wider range of parameters in [Appendix I](appendix_I.html#log-normal).
-3. *Exponential distribution* $Exp(\lambda)$, where $\lambda$ is its rate. The exponential distribution naturally emerges when describing the time elapsed between events. For example, we could use it to model the time a random person spends with a public display, or the waiting time before a new person approaches to interact with the display, when the average waiting time is $\frac{1}{\lambda}$.  
-4. *Cauchy distribution* $\mathcal{Cauchy}(x_0, \gamma)$, where $x_0$ defines its location (median) and $\gamma$ defines its scale. The Cauchy distribution is the distribution of the ratio of two independent normally distributed random variables. It rarely emerges in practice. However, it is commonly used in statistics to test the robustness of statistical procedures because both its mean and variance are undefined. As we discussed earlier, past evaluations of ART [@Mansouri:1995; @elkin:2021] show that the method fails under the Cauchy distribution. We set $\gamma = 1$.
-5. *Poisson distribution* $\mathcal{Pois}(\lambda)$, where $\lambda$ is its rate. It expresses the probability of a given number of events in a fixed interval of time. For example, we could use it to model the number of people who interact with a public display in an hour, when the average rate is $\lambda$ people per hour.
+3. *Exponential distribution* $Exp(\lambda)$, where $\lambda$ is its rate. The exponential distribution naturally emerges when describing the time elapsed between events occurring independently at a constant rate. For example, we could use it to model the time a random person spends with a public display, or the waiting time before a new person approaches to interact with the display, when the average waiting time is $\frac{1}{\lambda}$.
+4. *Cauchy distribution* $\mathcal{Cauchy}(x_0, \gamma)$, where $x_0$ defines its location (median) and $\gamma$ defines its scale. The standard Cauchy distribution is the distribution of the ratio of two independent standard normal random variables. It rarely emerges in practice. However, it is commonly used in statistics to test the robustness of statistical procedures because both its mean and variance are undefined. As we discussed earlier, past evaluations of ART [@Mansouri:1995; @elkin:2021] show that the method fails under the Cauchy distribution. We set $\gamma = 1$.
+5. *Poisson distribution* $\mathcal{Pois}(\lambda)$, where $\lambda$ is its mean. It expresses the probability of a given number of events in a fixed interval of time. For example, we could use it to model the number of people who interact with a public display in an hour, when the average rate is $\lambda$ people per hour.
 6. *Binomial distribution* $\mathcal{B}(\kappa, p)$, where $\kappa$ defines the number of independent Bernoulli trials and $p$ is the probability of error or success of each trial. It frequently appears in HCI research, as it can model the number of successes and failures in a series of experimental tasks. We set $\kappa = 10$ in our main experiments but evaluate a wider range of parameters in [Appendix I](appendix_I.html#binomial).
 7. Distributions of *Likert-item* responses with 5, 7, and 11 discrete levels.
 
 **Experimental designs.** We present results for five experimental designs. To simplify our presentation, we start with (i) a 4 $\times$ 3 within-subjects factorial design. We then show how our conclusions generalize to four additional designs: (ii) a 2 $\times$ 3 between-subjects design; (iii) a 2 $\times$ 4 mixed design, with a between-subjects factor and a within-subjects factor; (iv) a 2 $\times$ 2 $\times$ 2 within-subjects design; and (v) a 3 $\times$ 3 $\times$ 3 within-subjects design. For each combination of factor levels, we assume a single observation per subject. 
 
-**Sample sizes.** We focus on three sample sizes, $n=10$, $n=20$, and $n=30$, where $n$ represents the cell size in an experimental design. However, for certain scenarios, we also report results for larger sample sizes, up to $n = 512$. In within-subjects designs, where all factors are treated as repeated measures, $n$ corresponds to the number of subjects $N$ (commonly human participants in HCI research). In contrast, in a 2 $\times$ 3 between-subjects design, a cell size of $n = 20$, implies a total of $N = 120$ subjects. 
+**Sample sizes.** We focus on three sample sizes, $n=10$, $n=20$, and $n=30$, where $n$ represents the cell size in an experimental design. However, for certain scenarios, we also report results for larger sample sizes, up to $n = 512$. In within-subjects designs, where all factors are treated as repeated measures, $n$ corresponds to the number of subjects $N$ (commonly human participants in HCI research). In contrast, in a $2 \times 3$ between-subjects design, a cell size of $n = 20$ implies a total of $N = 120$ subjects. Similarly, in our $2 \times 4$ mixed design, with two levels of the between-subjects factor, $n = 20$ implies a total of $N = 40$ subjects.
 
-**Equal vs. unequal variances.** For normal and ordinal distributions, we test the robustness of the methods when variances are unequal. 
+**Equal vs. unequal variances.** For normal and ordinal distributions, we test the robustness of the methods when variances are unequal. For ordinal distributions, we manipulate the variance of the underlying continuous latent variable.
 
-**Evaluation measures.** In addition to Type I error rates, we compare the statistical power of the methods and compare their effect size estimates with ground-truth estimates.
+**Evaluation measures.** In addition to Type I error rates, we compare the statistical power of the methods and evaluate their effect size estimates against ground-truth estimates.
 
-**Magnitude of effects.** We analyze both main and interaction effects, examining how increasing the magnitude of effect of one factor influences the Type I error rates of other factors and their interactions. In addition, we examine how increasing two main effects in parallel influences the Type I error rate of their interaction, while emphasizing that the definition of the null hypothesis in this case is ambiguous.    
-
-<!--
-Furthermore, we assess how a growing interaction effect, either in isolation or in combination with a main effect, can affect the inference of main effects. -->
+**Magnitude of effects.** We analyze both main and interaction effects, examining how increasing the magnitude of the effect of one factor influences the Type I error rates for tests of other factors and their interactions. In addition, we examine how increasing two main effects in parallel influences the proportion of statistically significant tests of their interaction, while emphasizing that the definition of the null hypothesis in this case is ambiguous.
 
 Previous evaluations of rank transformation methods [@Beasley:2009; @luepsen:2018] have also examined unbalanced designs, where cell sizes vary across the levels of a factor. When combined with unequal variances, such designs often pose challenges for both parametric procedures [@blanca:2018] and rank transformation methods [@Beasley:2009; @luepsen:2018]. As noted earlier, we do not consider unbalanced designs in our main article. However, we provide additional experimental results on missing data in [Appendix I](appendix_I.html#missing).
 
@@ -38,40 +35,36 @@ $${#eq-linear-model}
 
  - $\mu$ is the intercept
 
- - $s_k \sim \mathcal{N}(0, \sigma_s^2)$ is the random intercept effect of the *k*-th subject, where $k = 1..n$ 
+ - $s_k \sim \mathcal{N}(0, \sigma_s^2)$ is the random intercept effect of the *k*-th subject, where $k = 1..N$ 
 
  - $x_{1i}$ is a numerical encoding of the *i*-th level of factor $X_1$, where $i = 1..m_1$
 
  - $x_{2j}$ is a numerical encoding of the *j*-th level of factor $X_2$, where $j = 1..m_2$
 
- - $a_1$, $a_2$, and $a_{12}$ express the magnitude of main and interaction effects 
+ - $a_1$, $a_2$, and $a_{12}$ control the magnitude of main and interaction effects 
 
-<!--
- - $\varepsilon_{ijk}$ is the experimental error effect
- -->
+ While random slope effects can have an impact on real experimental data [@barr:2013], we do not consider them here for two main reasons: (1) to be consistent with previous evaluations of the ART procedure [@elkin:2021]; and (2) because considering random slope effects would introduce additional parameters and experimental configurations into our simulations. Consequently, investigating random slopes is beyond the scope of our work, as the simulation procedure is already extensive.
 
- While random slope effects can have an impact on real experimental data [@barr:2013], we do not consider them here for two main reasons: (1) to be consistent with previous evaluations of the ART procedure [@elkin:2021]; and (2) because mixed-effects procedures with random slope effects are computationally demanding, adding strain to simulation resources. Consequently, investigating random slopes is beyond the scope of our work, as the simulation procedure is already extensive.
+**Encoding the levels of factors.** All factors are treated as categorical in our analyses, and their levels appear as strings in our simulated data, e.g., "A1", "A2", ... for $X_1$, and "B1", "B2", ... for $X_2$. However, each factor level must be assigned a numerical effect for the generation of responses. To this end, we use a sum-to-zero coding scheme, which allows us to calibrate effects across levels. Specifically, to derive the numerical encodings $x_{1i}$ and $x_{2j}$ of the levels of the two factors, we proceed as follows:
 
-**Encoding the levels of factors.** All factors are treated as categorical, and their levels appear as strings in our simulated data, e.g., "A1", "A2", ... for $X_1$, and "B1", "B2", ... for $X_2$. However, each factor level must be assigned a numerical effect. To this end, we use a sum-to-zero contrast coding scheme, which allows us to calibrate effects across levels. Specifically, to encode the levels of the two factors $x_{1i} \in X_1$ and $x_{2j} \in X_2$ we proceed as follows: 
+1. We normalize the distance between their first and their second levels, such that $x_{12} - x_{11} = 1$ and $x_{22} - x_{21} = 1$. This approach enables us to conveniently control the magnitude of the main and interaction effects by simply varying the parameters $a_1$, $a_2$, and $a_{12}$.
 
-1. We normalize the distance between their first and their second levels, such that $x_{12} - x_{11} = 1$ and $x_{22} - x_{21} = 1$. This approach enables us to conveniently control for the main and interaction effects by simply varying the parameters $a_1$, $a_2$, and $a_{12}$.
+2. For the remaining levels, we randomly sample from a uniform distribution that spans the range between these two extreme levels, i.e., between $x_{11}$ and $x_{12}$ for $X_1$, and between $x_{21}$ and $x_{22}$ for $X_2$. This approach allows us to generate and evaluate a substantial variety of configurations, each representing different relative effects between levels.
 
-2. For the remaining levels, we randomly sample from a uniform distribution that spans the range between these two extreme levels, i.e., between $x_{11}$ and $x_{12}$ for $X_1$, and between $x_{21}$ and $x_{22}$ for $X_2$. This approach allows us to generate and evaluate a substantial variety of configurations, each representing different relative effects between levels.  
-
-3. We require all levels to sum up to 0, or $\sum\limits_{i=1}^{m_1}  x_{1i} = 0$ and $\sum\limits_{j=1}^{m_2}  x_{2j} = 0$, which ensures that the grand mean is $\mu$.
+3. We require all levels to sum up to 0, or $\sum\limits_{i=1}^{m_1}  x_{1i} = 0$ and $\sum\limits_{j=1}^{m_2}  x_{2j} = 0$, which ensures that the population mean of the linear predictor is $\mu$.
 
 For example, we can encode a factor with four levels as $\{-.6, .4, .1, .1\}$ or as $\{-.5, .5, .3, -.3\}$. 
 
-**Generating ratio data.** We generate ratio-scaled data using generalized linear modeling [@Bolker2009glm]. Specifically, we use an inverse link function $g^{-1}$ to relate the linear predictor $\ell_{ijk}$ to the location parameter of the target distribution:  
+**Generating ratio data.** We generate ratio-scaled data using generalized linear modeling [@Bolker2009glm]. Specifically, we use an inverse link function $g^{-1}$ to relate the linear predictor $\ell_{ijk}$ to the location of the target distribution::  
 $$
 Y_{ijk} \sim \mathcal{F}(location=g^{-1}(\ell_{ijk}), ...)
 $${#eq-glm-ratio}
 
-where $\mathcal{F}$ denotes the probability density (or mass) function from which the responses $Y_{ijk}$ are drawn. For example, the mean of the exponential distribution is equal to $1 / \lambda$, where $\lambda$ is its rate parameter. This mean is linked to the linear predictor through the inverse link function $g^{-1}(x) = e^{x}$, which implies $\lambda = e^{-\ell_{ijk}}$. Similarly, for the binomial distribution, the canonical link function is the *logit* function, whose inverse is the *logistic* function $g^{-1}(x) = 1 / (1 + e^{-x})$.
+where $\mathcal{F}$ denotes the probability density (or mass) function from which the responses $Y_{ijk}$ are drawn. For example, the mean of the exponential distribution is equal to $1 / \lambda$, where $\lambda$ is its rate parameter. This mean is linked to the linear predictor through the inverse link function $g^{-1}(x) = e^{x}$, which implies $\lambda = e^{-\ell_{ijk}}$. Similarly, for the binomial distribution, the probability of success is linked to the linear predictor through the inverse of the canonical link function (the *logit* function), which is the *logistic* function $g^{-1}(x) = 1 / (1 + e^{-x})$.
 
- @tbl-distributions summarizes how the location parameters of all the distributions are linked to the linear predictor. We emphasize that the Cauchy distribution does not define a generalized linear model (because it does not belong to an exponential family) but we nevertheless use a model that links its location (the median) to the linear predictor via the identity link. 
+ @tbl-distributions summarizes how the parameters of the target distributions are related to the linear predictor. We emphasize that the Cauchy distribution does not define a generalized linear model (because it does not belong to an exponential family) but we nevertheless use a model that links its location (the median) to the linear predictor via the identity link. Similarly, although log-normal regression is not conventionally formulated as a generalized linear model, we link the mean of the logarithm of the response to the linear predictor via the identity link.
 
-| distribution | location parameter | description               |
+| distribution | parameter | description               |
 |--------------|------------|---------------------------|
 | Normal       |$\mu = \ell_{ijk}$ | mean |
 | Log-normal    |$\mu = \ell_{ijk}$ | mean at logarithmic scale (logarithm of median) |
@@ -92,7 +85,7 @@ $$
 Y_{ijk} = d\ \ \text{if}\ \ \tau_{d-1} < Y_{ijk}^* \leq \tau_d
 \end{aligned} 
 $${#eq-ordinal-thresholds}
-Since, in practice, $\tau_0 = -\infty$ and $\tau_D = \infty$, generating responses with $D$ discrete levels requires $D-1$ thresholds. 
+With $\tau_0 = -\infty$ and $\tau_D = \infty$, generating responses with $D$ discrete levels requires $D-1$ thresholds. 
 
 ### Effects and population control
 We next detail how we select the parameters of the linear component (see @eq-linear-model) for the various distributions, as well as the thresholds of the ordinal model (see @eq-ordinal-thresholds). 
@@ -106,13 +99,13 @@ plot_effects_normal()
 Varying $a_1$ to control the magnitude of the main effect of $X_1$. The plots show examples of normal distributions ($\sigma = 1$) for a factor with three categorical levels. 
 :::
 
-**Intercept and variance parameters.** Fixing the intercept $\mu$ directly in a nonlinear model generally leads to arbitrary population-level response distributions, because the marginal mean depends on the link function, the response distribution, the variance of the random effects, and the magnitude of the fixed effects. We therefore calibrate the intercept $\mu$ so that the induced location of the responses matches a pre-specified target value. @tbl-locations reports the target location for each distribution, which is typically the overall mean in all cases except for the Cauchy distribution, where the median is used. We detail how $\mu$ is analytically derived from these target values in [Appendix II](appendix_II.html#mu). 
+**Intercept and variance parameters.** Fixing the intercept $\mu$ directly in a nonlinear model generally leads to different population-level response locations across experimental configurations, because the marginal mean depends on the link function, the response distribution, the variance of the random effects, and the magnitude of the fixed effects. We therefore calibrate the intercept $\mu$ so that the induced location of the responses matches a pre-specified target value. @tbl-locations reports the target location for each distribution. This corresponds to the overall mean of the responses (per trial for the binomial distribution and on the latent scale for ordinal data), except for the Cauchy distribution, for which we target the average of the condition-specific marginal medians. We detail how $\mu$ is determined from these target values in [Appendix II](appendix_II.html#mu). 
 
 | Normal | Log-normal | Exponential | Cauchy | Poisson | Binomial | Ordinal |
 |:------:|:----------:|:---------:|:-------:|:--------:|:--------:|:--------:|
 | 0 | 1 | 0.5 | 0 | 3 | 0.1 (per trial) | 0 |  
 
-: Target mean (median for the Cauchy distribution) of responses $Y_{ijk}$ {#tbl-locations}
+: Target population locations: overall mean of the responses (per trial for the binomial distribution and on the latent scale for ordinal data) or average of the condition-specific marginal medians for the Cauchy distribution. {#tbl-locations}
 
 @fig-effects-distributions shows distributions generated with these location values when $a_1 = 2$ for a factor with three categorical levels.
 
@@ -123,17 +116,17 @@ plot_effects_distr()
 Different ratio distributions generated with $a_1 = 2$ when $X_1$ has three categorical levels (here, $\sigma_s = 0$).
 :::
 
-In practice, we randomly select the standard deviation $\sigma_s$ --- which determines between-subjects variability --- from the interval $[0.1, 0.5]$, drawing each value from a uniform distribution. Because a different value is sampled at each simulation iteration, our results reflect a distribution of standard deviations, rather than a single fixed value. Note that @elkin:2021 also varied the standard deviation, but only across three fixed values. We believe that sampling from a continuous range is more appropriate.
+In practice, we randomly select the standard deviation $\sigma_s$ --- which determines between-subjects variability --- from the interval $[0.1, 0.5]$, drawing each value from a uniform distribution. Because a different value is sampled at each simulation iteration, our results reflect average performance across a range of standard deviations, rather than performance for a single fixed value. Note that @elkin:2021 also varied the standard deviation, but only across three fixed values. Sampling from a continuous range allows us to evaluate performance across a broader set of values.
 
 **Thresholds for ordinal scales.** For ordinal data, we evaluate $D =$ 5, 7, or 11 discrete levels. To derive the discretization thresholds $\tau_d$, we first consider the range $[-2SD, 2SD]$ , where $SD$ is the overall standard deviation of the latent variable $Y^{*}_{ijk}$. We then divide this range into 5, 7, or 11 intervals, following two different strategies: (i) setting thresholds to be *equidistant*; or (ii) considering *flexible* thresholds, randomly drawing their position in the above range.
 
- @fig-ordinal presents examples of equidistant and flexible thresholds for a 5-level scale when the magnitude of main effect of $X_1$ is either $a_1 = 2$ or $a_1 = 8$, while all other effects are zero. 
+@fig-ordinal presents examples of equidistant and flexible thresholds for a 5-level scale when the magnitude of the main effect of $X_1$ is either $a_1 = 2$ or $a_1 = 8$, while all other effects are zero. 
 
 ::: {#fig-ordinal}
 ```{r, echo=FALSE, message=FALSE, fig.height=2.5, fig.width = 9, warning=FALSE}
 plot_thresholds()
 ```
-The four vertical lines in each plot represent thresholds defining 5-level ordinal scales. Thresholds are either equidistant (top) or flexible (bottom) within a range of $\pm 2$ standard deviations around the grand mean $\mu = 0$.  
+The four vertical lines in each plot represent thresholds defining 5-level ordinal scales. Thresholds are either equidistant (top) or flexible (bottom) within a range of $\pm 2$ standard deviations around the grand mean $\mu = 0$ of the latent variable.  
 :::
 
 ### Implementation of rank transformation methods
@@ -142,13 +135,15 @@ For the aligned rank transformation (ART), we use the R implementation of ARTool
 Unless stated otherwise, we analyze the data using ANOVA with R’s *aov()* function and the model specification ``Y' ~ X1 * X2 + Error(S)``. For balanced designs, this approach yields results that are identical or nearly identical to those obtained using R's *lmer()* function with the model specification ``Y' ~ X1 * X2 + (1 | S)``.
 
 ### Evaluation measures
-Significance tests involve two types of errors that can occur when we draw conclusions from data. *Type I errors*, or false positives, are mistaken rejections of the null hypothesis. Type II errors, or false negatives, are failures to reject a null hypothesis that is actually false. In our illustrative example in @fig-example, a Type I error occurs when we conclude that the choice of technique affects time performance (i.e., we reject the null hypothesis) when, in fact, it does not. A Type II error, in turn, occurs when we fail to conclude that task difficulty affects time performance (i.e., we do not reject the null hypothesis), even though such an effect is actually present.
+Significance tests involve two types of errors that can occur when we draw conclusions from data. *Type I errors*, or false positives, occur when we reject a null hypothesis that is actually true. Type II errors, or false negatives, occur when we fail to reject a null hypothesis that is actually false. In our illustrative example in @fig-example, a Type I error occurs when we conclude that the choice of technique affects time performance (i.e., we reject the null hypothesis) when, in fact, it does not. A Type II error, in turn, occurs when we fail to conclude that task difficulty affects time performance (i.e., we do not reject the null hypothesis), even though such an effect is actually present.
 
-Statistical significance testing requires setting a significance threshold known as significance or $\alpha$ (alpha) level, with typical values $\alpha = .05$ and $\alpha = .01$. The Type I error rate of a well-behaved significance test should be close to this nominal alpha level. An error rate clearly above this level suggests that the significance test is too liberal, while an error rate clearly below this level suggests that the test is too conservative. We test two significance levels: $\alpha = .05$ and $\alpha = .01$. For brevity, we report only the results for $\alpha = .05$ and include additional results in [Appendix I](appendix_I.html#alpha) and our supplementary material.
+Statistical significance testing requires setting a significance threshold known as significance or $\alpha$ (alpha) level, with typical values $\alpha = .05$ and $\alpha = .01$. The Type I error rate of a well-behaved significance test should be close to this nominal alpha level. An error rate substantially above this level indicates that the test is too liberal, while an error rate substantially below this level indicates that the test is conservative. We evaluate the methods at two significance levels: $\alpha = .05$ and $\alpha = .01$. For brevity, we report only the results for $\alpha = .05$ in the main paper and provide additional results in [Appendix I](appendix_I.html#alpha) and our supplementary material.
 
-When the null hypothesis is ambiguous, we report *positive rates*, noting that their interpretation as Type I error rates depends on how the null hypothesis is defined. Nevertheless, we generally recommend Greene's [-@Greene:2010] interpretation, which is based on the coefficients of the underlying model.
+When the null hypothesis is ambiguous, we report *positive rates*, defined as the proportions of simulated experiments in which the statistical tests return significant results. Their interpretation as Type I error rates depends on how the null hypothesis of interest is defined. Nevertheless, we generally favor Greene's [-@Greene:2010] interpretation, which defines experimental effects in terms of the coefficients of the underlying statistical model.
 
-We do not directly evaluate Type II errors. Instead, we report on statistical *power* defined as $Power = 1 - \beta$, where $\beta$ is the rate of Type II errors. Significance tests do not provide any power guarantees. However, we can compare the power of different methods to evaluate their relative performance. For log-normal and ordinal distributions, we also assess effect size estimates, where we use as ground truth the estimates of a parametric ANOVA conducted either on the logarithmic scale of the data (for log-normal) or latent variable $Y^*$ (for ordinal). While partial $\eta^2$ is the most commonly used effect size measure, we also evaluate Cohen's $f$, as its expected value is proportional to the real magnitude of the effect. However, $\eta^2$ can be directly derived from Cohen's $f$ as follows:
+Rather than reporting Type II error rates directly, we report statistical *power*, defined as $1 - \beta$, where $\beta$ is the Type II error rate. Unlike the Type I error rate, statistical power is not controlled by setting the significance level. It depends on several factors, including the magnitude of the experimental effects, the sample size, and the statistical method. We compare the power of different methods to evaluate their relative performance, interpreting these comparisons in conjunction with their ability to control Type I error rates.
+
+For log-normal and ordinal distributions, we also assess effect size estimates. As reference values (hereafter referred to as *ground truth*), we use the effect size estimates obtained from parametric ANOVA conducted on the logarithmic scale of the responses (for log-normal distributions) or on the underlying continuous latent variable $Y^*$ (for ordinal distributions). These comparisons allow us to examine how rank transformations affect the estimation of effect magnitudes relative to these reference scales. While partial $\eta^2$ is a widely used effect size measure in ANOVA, we also evaluate Cohen's $f$ because, for a fixed experimental design and error variance, its population value is proportional to the magnitude of the experimental effect. In contrast, partial $\eta^2$ is a bounded, nonlinear function of Cohen's $f$ and can be directly derived from it as follows:
 
 $$ 
 \eta^2 = \frac{f^2}{1 + f^2}

@@ -46,7 +46,7 @@ df$version <- factor(df$version)
 df$modification <- factor(df$modification)
 ``` 
 
-The following plot shows the distributions of individual ratings per group, where the thick lines represent group means. 
+The following plot shows the distributions of participants' aggregated rating scores across experimental conditions, where the thick lines represent condition means:
 
 ```{r, warning=FALSE, message = FALSE}
 library("yarrr")
@@ -106,8 +106,7 @@ printAnalysis(4, "INT", mr_int)
 ``` 
 
 ### Rate of false alarms
-The authors also measured the rate of false alarms for modified videos, which can be thought off as a variable following a binomial distribution. 
-For this dataset, the average probabilty of a false alarm was approximately 15%. 
+The authors also measured the proportion of false alarms for modified videos. The underlying number of false alarms can be modeled using a binomial distribution. Across the observations in this dataset, the average false alarm rate was approximately 15%.
 
 We start again by reading the data:
 
@@ -141,7 +140,7 @@ printAnalysis(3, "RNK", ma_rnk)
 printAnalysis(4, "INT", ma_int)
 ``` 
 
-We notice that all methods show statistically significant effects for both factors as well as we their interaction. However, ART results in small $p$-values and finds larger effect sizes. 
+All four methods detect statistically significant main effects of both factors, as well as an interaction between them. However, ART yields smaller *p*-values and larger effect size estimates than the other methods.
 
 The following figure summarizes the results. 
 
@@ -158,7 +157,7 @@ pirateplot(arate ~ modification+version, data = df, theme = 2,
 )
 ``` 
 
-As we discuss in the paper, statistically significant interactions in the presence of strong main effects may not be trusted. Although the difference between the *yes* and *no* modification conditions is clearly larger for surface modifications, this trend does not necessarily imply an intrinsic interaction effect. We observe that the interaction does not cross over, and the fact that the difference is smaller for gist modifications can be simply attributed to the fact that the measure is bounded by zero.
+As we discuss in the paper, the interpretation of interaction effects in the presence of strong main effects requires particular attention. Although the difference between the *yes* and *no* modification conditions is clearly larger for surface modifications, this pattern does not necessarily imply an interaction on other response scales. In particular, the smaller difference for gist modifications may partly reflect the lower bound of the response measure. The observed interaction may therefore depend on the scale on which experimental effects are defined.
 
 ### AUC measure
 Another measure of memory performance that the authors studied using ART is the *Area Under the ROC Curve*, or AUC, which takes values between 0 and 1.
@@ -188,8 +187,7 @@ pirateplot(auc ~ modification+version, data = df, theme = 1,
 )
 ``` 
 
-We then present our analysis with the four different methods. We observe again that altough all methods lead to the same conclusions, ART finds larger effect sizes. 
-Discrepencies are more pronounced for the interaction effect, which should again be interpreted with caution.  
+We then present our analysis using the four different methods. Although all four methods lead to the same conclusions regarding statistical significance, ART again yields larger effect size estimates. The discrepancies are particularly pronounced for the interaction effect. As discussed earlier, the interpretation of these estimates requires attention to the properties of the response measure and the transformations applied to it.
 
 ```{r, warning=FALSE, message=FALSE}
 # We use here the aov function to be consistent with the authors' analysis, also considering slope random effects 

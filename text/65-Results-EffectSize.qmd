@@ -1,8 +1,8 @@
 
 ### Effect size estimates {#effect-sizes}
-Transformations --- even monotonic ones --- alter both the absolute magnitude of effects and the total variance of the data. A natural question, therefore, is how to interpret effect size estimates derived from rank transformations and whether such estimates are meaningful and comparable across methods. Nevertheless, @Kay:art-effect-sizes provides a tutorial for deriving standardized effect sizes from ART, and many of the papers we reviewed report such estimates. This practice motivates a more systematic investigation.
+Nonlinear transformations --- even monotonic ones --- can alter both the absolute magnitude of effects and the variance of the data, thereby affecting standardized effect size estimates. A natural question, therefore, is how to interpret effect size estimates derived from rank transformations and whether such estimates are meaningful and comparable across methods. Nevertheless, @Kay:art-effect-sizes provides a tutorial for deriving standardized effect sizes from ART, and many of the papers we reviewed report such estimates. This practice motivates a more systematic investigation.
 
-**Log-normal distributions.** We begin by examining log-normal responses. Consider a $4 \times 3$ within-subjects design with $n = 20$, in which the effect of the first factor $X_1$ is null ($a_1 = 0$) and there is no interaction ($a_{12} = 0$). @fig-eta-squared displays the partial $\eta^2$ estimates produced by each method for the effect of $X_1$ as the magnitude of the effect on the second factor $X_2$ increases. These estimates are compared to those from a ground-truth analysis, defined here as ANOVA applied to the log-transformed responses.
+**Log-normal distributions.** We begin by examining log-normal responses. Consider a $4 \times 3$ within-subjects design with $n = 20$, in which the main effect of the first factor $X_1$ is null ($a_1 = 0$) and there is no interaction ($a_{12} = 0$). Thus, the absence of the effect of $X_1$ is unambiguous and does not depend on the choice of response scale. @fig-eta-squared displays the partial $\eta^2$ estimates produced by each method for the effect of $X_1$ as the magnitude of the effect of the second factor $X_2$ increases. These estimates are compared to those from a ground-truth analysis, defined here as ANOVA applied to the log-transformed responses.
 
 ::: {#fig-eta-squared}
 ```{r, echo=FALSE, warning=FALSE, fig.height=3.5, fig.width=8}
@@ -38,9 +38,9 @@ fig
 Boxplots summarizing the partial $\eta^2$ estimates obtained with each method from 300 simulated datasets ($n=20$). The population effect of $X1$ is null, and responses follow **log-normal distributions**. Hover over the plots to compare the methods.
 :::
 
-We observe that ART is the only method for which the estimated effect sizes for $X_1$ are influenced by the magnitude of the effect on $X_2$. These results clearly demonstrate that ART's alignment mechanism fails in nonlinear models with skewed distributions and leads to confounding across effects. 
+We observe that ART is the only method for which the estimated effect sizes for $X_1$ systematically increase with the magnitude of the effect of $X_2$. These results further demonstrate how ART's alignment mechanism can fail in nonlinear models with skewed distributions, leading to the confounding of experimental effects and the inflation of effect size estimates for nonexistent effects.
 
-@fig-eta-squared-2 presents partial $\eta^2$ estimates when the effect of $X_1$ is no longer null ($a_1 = 1$). PAR performs poorly for these data, consistently underestimating effect sizes. ART also tends to underestimate effects when $a_2 = 0$; however, as $a_2$ increases, its estimates become more variable and exhibit an overall tendency to increase. RNK and INT yield the most precise estimates. INT is only mildly affected when $a_2 = 8$.
+@fig-eta-squared-2 presents partial $\eta^2$ estimates when the effect of $X_1$ is no longer null ($a_1 = 1$). PAR performs poorly for these data, consistently underestimating effect sizes relative to the ground truth. ART also tends to underestimate the effect when $a_2 = 0$; however, as $a_2$ increases, its estimates become more variable and exhibit an overall tendency to increase. RNK and INT yield estimates that are closest to the ground truth. INT is only mildly affected even when $a_2 = 8$.
 
 ::: {#fig-eta-squared-2}
 ```{r, echo=FALSE, warning=FALSE, fig.height=3.5, fig.width=8}
@@ -65,9 +65,9 @@ fig
 Boxplots summarizing partial $\eta^2$ estimates obtained with each method from 300 simulated datasets ($n=20$). The population effect of $X1$ is non-null ($a_1 = 1$), and responses again follow **log-normal distributions**. Hover over the plots to compare the methods.
 :::
 
-**Systematic comparison to ground truth estimates**. We conduct an additional experiment to compare the methods to the ground truth across a wider range of effect magnitudes for the normal, log-normal, and ordinal distributions (the latter with five levels and flexible thresholds). For ordinal data, the ground truth is defined as ANOVA applied to the latent variable (i.e., the data prior to discretization). We now use Cohen’s $f$ as a measure of effect size, which is expected to be proportional to the true effect magnitude. Without loss of generality, we focus on the main effect of $X_1$ and fix the sample size to $n=20$.
+**Systematic comparison to ground truth estimates**. We conduct an additional experiment to compare the methods to the ground truth across a wider range of effect magnitudes for normal, log-normal, and ordinal distributions (the latter with five levels and flexible thresholds). For normal data, the ground truth is defined as ANOVA applied to the original responses, while for ordinal data, it is defined as ANOVA applied to the latent variable (i.e., the data prior to discretization). We now use Cohen's $f$ as a measure of effect size because of its linear relationship with effect magnitude at the population level, as discussed earlier. To simplify our analysis, we focus on the main effect of $X_1$ and fix the sample size to $n = 20$.
 
-@fig-effect-main-scatterplots-1 illustrates the relationship between the Cohen's $f$ estimated by each method and the corresponding ground-truth estimate, as $a_1$ and $a_2$ vary independently within the range $[-2, 2]$. This produces Cohen’s $f$ values between $0$ and $1$ for the $4 \times 3$ within-subjects and $2 \times 3$ between-subjects designs, and a wider range for the $2 \times 4$ mixed design. Proximity to the black diagonal indicates closer agreement with the ground truth. Points above the diagonal indicate overestimation of the effect size, whereas points below indicate underestimation.
+@fig-effect-main-scatterplots-1 illustrates the relationship between Cohen's $f$ estimated by each method and the corresponding ground-truth estimate, as $a_1$ and $a_2$ vary independently within the range $[-2, 2]$. This produces Cohen's $f$ values between $0$ and $1$ for the $4 \times 3$ within-subjects and $2 \times 3$ between-subjects designs, and a wider range of values for the $2 \times 4$ mixed design. Proximity to the black diagonal indicates closer agreement with the ground truth. Points above the diagonal indicate overestimation of effect sizes relative to the ground truth, whereas points below indicate underestimation.
 
 ::: {#fig-effect-main-scatterplots-1}
 ```{r, echo=FALSE, fig.height=3.4, message=FALSE, warning=FALSE}
@@ -80,7 +80,7 @@ fig
 Scatterplots showing the relationship between effect size estimates (Cohen's $f$) obtained with each method and those from the ground-truth analysis for the main effect of $X_1$, when $a_1$ and $a_2$ vary independently within the range $[-2, 2]$. **Note:** The legend items at the top of the plots are interactive and can be used to filter points and compare the results across methods.
 :::
 
-Under log-normal distributions, PAR tends to severely underestimate effect sizes, whereas ART produces estimates that are widely dispersed on both sides of the ground-truth values. INT yields the most precise estimates, followed by RNK. However, neither method provides accurate estimates for ordinal data. This limitation largely reflects the restricted resolution of the ordinal scale itself: with only five discrete levels, it cannot adequately represent the full range of variation in the latent variable, leading all methods to underestimate effect sizes. The flexible nature of the thresholds in the distributions we tested makes effect size estimation even more challenging. 
+For log-normal distributions, PAR tends to severely underestimate effect sizes relative to the ground truth, whereas ART produces estimates that are widely dispersed on both sides of the ground-truth values. INT yields estimates that are closest to the ground truth, followed by RNK. However, neither method provides accurate estimates for ordinal data. This limitation largely reflects the restricted resolution of the ordinal scale itself: discretization into only five levels entails a loss of information about the underlying latent variable. In our experiments, this results in a general tendency for all evaluated methods to underestimate effect sizes. The variability in the placement of thresholds in the distributions we tested makes effect size estimation even more challenging. 
 
 @fig-effect-main-scatterplots-2 presents the same relationship for a larger range of effects, with $a_1$ and $a_2$ varying within $[-8, 8]$. 
 
@@ -96,11 +96,11 @@ fig
 Scatterplots showing the relationship between effect size estimates (Cohen's $f$) obtained with each method and those from the ground-truth analysis for the main effect of $X_1$, when $a_1$ and $a_2$ vary independently within the range $[-8, 8]$. **Note:** The legend items at the top of the plots are interactive and can be used to filter points and compare the results across methods.
 :::
 
-In this broader range, all three rank-based methods --- although RNK to a lesser extent --- struggle to recover large effects, even when the underlying distribution is normal. However, we acknowledge that accurately estimating effects of such magnitudes (e.g., when Cohen's $f > 2$ or partial $\eta^2 > 0.8$) is of limited practical importance.
+In this broader range, all three rank-based methods --- although RNK to a lesser extent --- struggle to recover large effects, even when the underlying distribution is normal. As the distributions of responses across experimental conditions become increasingly separated, further increases in effect magnitude may have little influence on the ordering of observations and, consequently, on their ranks. However, we acknowledge that accurately estimating effects of such magnitudes (e.g., when Cohen's $f > 2$ or partial $\eta^2 > 0.8$) may be of limited practical importance.
 
-ART fails entirely under log-normal data, regardless of effect magnitude. Finally, all methods produce highly variable effect size estimates for ordinal data.
+ART fails to provide reliable effect size estimates for log-normal data across the entire range of effect magnitudes examined. Finally, all methods produce highly variable effect size estimates for ordinal data.
 
-**Interactions**. Finally, we present additional results illustrating how rank-based methods can fail to accurately estimate interaction effects. @fig-eta-squared-interaction shows partial $\eta^2$ estimates for the interaction term under normal distributions, as both $a_1$ and $a_2$ increase. Once again, RNK substantially distorts the estimated interaction effect. Although INT mitigates this distortion, the problem reemerges as the main effects become larger.  
+**Interactions**. Finally, we present additional results illustrating how rank-based methods can distort estimates of interaction effects. @fig-eta-squared-interaction shows partial $\eta^2$ estimates for the interaction term under normal distributions, as both $a_1$ and $a_2$ increase while the interaction coefficient remains null ($a_{12} = 0$). Once again, RNK substantially distorts the estimated interaction effect. Although INT mitigates this distortion, the problem becomes increasingly pronounced as the main effects grow.
 
 ::: {#fig-eta-squared-interaction}
 ```{r, echo=FALSE, warning=FALSE, fig.height=3.5, fig.width=8}
@@ -133,7 +133,7 @@ fig
 Boxplots summarizing partial $\eta^2$ estimates for interaction effects from 300 simulated datasets ($n=20$). The population interaction effect is null, and responses follow **normal distributions**. Hover over the plots to compare the methods.
 :::
 
-@fig-eta-squared-ordinal presents results for an ordinal scale with five flexible levels. In this case, effect size estimates become even more distorted across all methods.
+@fig-eta-squared-ordinal presents results for an ordinal scale with five levels and flexible thresholds. In this case, the discrepancies between the effect size estimates produced by all methods and the ground-truth estimates on the latent scale become even more pronounced.
 
 ::: {#fig-eta-squared-ordinal}
 ```{r, echo=FALSE, warning=FALSE, fig.height=3.5, fig.width=8}
@@ -164,3 +164,5 @@ fig
 ```
 Boxplots summarizing partial $\eta^2$ estimates for interaction effects from 300 simulated datasets ($n=20$). The population interaction effect is null, and responses are **ordinal with 5 flexible levels**. Hover over the plots to compare the methods.
 :::
+
+Overall, these results highlight the risks of interpreting effect size estimates derived from rank transformations. Of particular concern is ART's tendency to confound experimental effects, producing inflated effect size estimates even when the absence of an effect is unambiguous. RNK and INT can provide valuable information about the magnitude of experimental effects and, under certain conditions, closely approximate estimates obtained from appropriately specified parametric models. However, both methods struggle to accurately recover large effect sizes, estimate interaction effects in the presence of strong main effects, and recover effect magnitudes on the latent scale of ordinal responses. Furthermore, our evaluation of effect size estimates covers only a limited set of distributions, and further research is needed to assess the performance of these methods under other distributional conditions. More generally, the use of standardized effect size measures does not eliminate the interpretation problems introduced by nonlinear transformations. The interpretation of such estimates should therefore take into account the properties of the transformation and the characteristics of the underlying data.

@@ -1,7 +1,7 @@
-### Type I error rates in ordinal scales {#ordinal}
-We also evaluate Type I error rates for ordinal scales. We test again a $4 \times 3$ repeated-measures design. 
+### Type I error rates for ordinal scales {#ordinal}
+We next evaluate Type I error rates for ordinal scales, again considering a $4 \times 3$ within-subjects design. We examine ordinal scales with 5, 7, and 11 levels, using both equidistant and flexible thresholds.
 
-**Main effects**. @fig-ordinal-main present Type I errors for $X_2$'s main effect, as we vary $X_1$'s magnitude of main effect. 
+**Main effects**. @fig-ordinal-main presents Type I error rates for the main effect of $X_2$ as the magnitude of the main effect of $X_1$ increases.
 
 ::: {#fig-ordinal-main}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -13,23 +13,22 @@ df <- readly_data(prefix, alpha, 1, distributions, dnames)
 
 plotly_error(df, xlab = "magnitude of main effect", var = "rateX2", xvar = "effectX1", max = 60)
 ```
-Type I error rates ($\alpha = .05$) for the **main effect of $X_2$** as a function of the magnitude $a_1$ of the main effect of $X_1$
+Type I error rates ($\alpha = .05$) for the **main effect of $X_2$** as a function of the magnitude $a_1$ of the main effect of $X_1$.
 :::
 
+Our results indicate that PAR, RNK, and INT consistently maintain Type I error rates close to $5%$ across all tested ordinal scales. In contrast, ART exhibits substantial inflation of Type I error rates, although this problem becomes less severe as the number of ordinal levels increases. The inflation is more pronounced with flexible thresholds, and ART's error rates tend to increase with sample size.
 
-Our results indicate that PAR, RNK, and INT consistently maintain error rates close to $5\%$ across all tested ordinal scales. In contrast, ART exhibits a significant inflation of error rates, although this issue becomes less severe when the number of levels increases. Notably, error rates are more pronounced for flexible thresholds and tend to increase with sample size. 
-
-**Interaction effects**. @fig-ordinal-interaction-1 displays error rates for the interaction $X_1 \times X_2$ with a single main effect applied to $X_1$. The observed patterns align with our previous findings; ART consistently inflates error rates.  
+**Interaction effects**. @fig-ordinal-interaction-1 presents Type I error rates for the interaction $X_1 \times X_2$ as the main effect of $X_1$ increases. The observed patterns are similar to those for main effects, with ART again exhibiting substantial inflation of Type I error rates. 
 
 ::: {#fig-ordinal-interaction-1}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
 
 plotly_error(df, xlab = "magnitude of main effect", var = "rateX1X2", xvar = "effectX1", max = 50)
 ```
-Type I error rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitude $a_1$ of the main effect of $X_1$ 
+Type I error rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitude $a_1$ of the main effect of $X_1$. 
 :::
 
-**Analysis for large samples.** Let us further explore ART's error rates when sample sizes become larger. As shown in @fig-ordinal-large-samples, error rates explode even when all population effects are null. The patterns are similar for all three effects.  
+**Analysis for large samples.** We further examine ART's error rates as sample size increases. Unlike in our previous large-sample experiment for ratio scales, here we set all experimental effects to zero ($a_1 = a_2 = a_{12} = 0$). As shown in @fig-ordinal-large-samples, ART's Type I error rates increase dramatically with sample size, despite the absence of any population-level effects. Similar patterns are observed for both main effects and the interaction. 
 
 ::: {#fig-ordinal-large-samples}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -38,5 +37,7 @@ prefix <- "Type_I_4x3_ordinal_large_samples"
 df <- readly_data_1(prefix, alpha, 0, distributions, dnames)
 plotly_error_by_effect_2(df, xlab = "n", max = 100)
 ```
-Type I error rates ($\alpha = .05$) as a function of the size $n$ of the sample, where all population effects are null.
+Type I error rates ($\alpha = .05$) as a function of sample size $n$, with all population effects set to zero ($a_1 = a_2 = a_{12} = 0$).
 :::
+
+These results illustrate the consequences of the tie-breaking problem discussed earlier: even when differences between sample means arise solely from sampling variability, ART's alignment procedure can introduce large differences in ranks.

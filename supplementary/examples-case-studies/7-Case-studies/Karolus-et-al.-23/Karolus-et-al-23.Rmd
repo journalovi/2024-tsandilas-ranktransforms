@@ -40,6 +40,8 @@ df_instrinsic$score <- rowMeans(df[c('Q83_1', 'Q83_5', 'Q83_9', 'Q83_13')]) # Ta
 We conduct an analysis using ART, PAR, RNK, and INT: 
 
 ```{r, warning=FALSE, message = FALSE}
+options(contrasts = c("contr.sum", "contr.poly"))
+
 library(ARTool)
 # Implementation of inverse normal transformation (INT)
 int <- function(x){
@@ -56,11 +58,21 @@ Results are as follows:
 
 ```{r, message = FALSE, warning=FALSE}
 library(effectsize) 
+library(car)
+
 printAnalysis <- function(num, method, model) {
-  cat(num, ". Analysis using ", method, "\n\n", sep="")
-  print(anova(model))
-  print(eta_squared(model))
-  print(cohens_f(model))
+  cat(num, ". Analysis using ", method, "\n\n", sep = "")
+
+  if (method == "ART") {
+    tab <- anova(model, type = 3)
+  } else {
+    tab <- car::Anova(model, type = 3)
+    tab <- tab[rownames(tab) != "(Intercept)", , drop = FALSE]
+  }
+
+  print(tab)
+  print(eta_squared(tab, partial = TRUE))
+  print(cohens_f(tab, partial = TRUE))
 }
 
 printAnalysis(1, "ART", mi_art)
@@ -69,7 +81,7 @@ printAnalysis(3, "RNK", mi_rnk)
 printAnalysis(4, "INT", mi_int)
 ``` 
 
-We obtain similar results with all four methods. We emphasize that in many situations, ART may exhibit a good behavior.
+We obtain similar results with all four methods, both in terms of statistical significance and effect size estimates. This example illustrates that ART can yield results consistent with those of alternative methods when analyzing aggregated Likert scores.
 
 ### Identified regulation
 We repeat the same analysis for identified regulation. Again, we reach the same conclusions with all methods.
@@ -101,13 +113,27 @@ An alternative approach is to use ordered probit models to conduct the analysis.
 
 We first transform the data from a wide to a long format, where responses are organized with respect to different aspects:  
 ```{r, warning=FALSE, message=FALSE}
-df_instrinsic_long <- df_instrinsic %>% gather(aspect, score, -c(p_id, feedback_type, gamification_type))
-df_instrinsic_long$score  <- factor(df_instrinsic_long$score, ordered = TRUE) 
+df_instrinsic_long <- df_instrinsic %>%
+  select(p_id, feedback_type, gamification_type, Q83_1, Q83_5, Q83_9, Q83_13) %>%
+  pivot_longer(
+    cols = c(Q83_1, Q83_5, Q83_9, Q83_13),
+    names_to = "aspect",
+    values_to = "score"
+  )
+
+df_instrinsic_long$aspect <- factor(df_instrinsic_long$aspect)
+
+df_instrinsic_long$score <- factor(
+  df_instrinsic_long$score,
+  levels = 1:7,
+  ordered = TRUE
+)
 ``` 
 
 We build three alternative models:
 ```{r, warning=FALSE, message=FALSE}
 library(ordinal) 
+seed = 5678
 
 # Complete model
 mi.prob1 <- clmm(score ~ 1 + feedback_type*gamification_type + (1|p_id) + (1|aspect), 
@@ -133,8 +159,9 @@ We compare these models:
 anova(mi.prob1, mi.prob2, mi.prob3)
 ``` 
 
-We observe that the second model with Gamification Type as the only fixed factor is the best alternative. 
-We then compare it with a simpler model with equidistant thresholds:
+The likelihood-ratio tests provide statistical evidence for an effect of Gamification Type, but no evidence that including Feedback Type and its interaction with Gamification Type improves model fit. The model with Gamification Type as the only fixed factor also yields the lowest AIC. These results are consistent with those obtained from our analyses of the aggregated scores.
+
+We then compare this model with a simpler model that assumes equidistant thresholds:
 ```{r, warning=FALSE, message=FALSE}
 # Equidistant thresholds
 mi.prob4 <- clmm(score ~ 1 + gamification_type + (1|p_id) + (1|aspect), 
@@ -145,5 +172,6 @@ mi.prob4 <- clmm(score ~ 1 + gamification_type + (1|p_id) + (1|aspect),
 anova(mi.prob2, mi.prob4)
 ``` 
 
-We conclude that flexible thresholds lead to a better predictive model in this case. 
+The likelihood-ratio test indicates that allowing flexible thresholds significantly improves model fit compared with the model that assumes equidistant thresholds.
+
 

@@ -97,7 +97,7 @@ df <- rbind(df1,df2)
 
 plotly_error(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)',var = "rateX1X2", xvar = "effectX1", max = 104)
 ```
-Positive rates ($\alpha = .01$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .01$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 ### Conclusion
@@ -189,7 +189,7 @@ df <- reshape_by_design(df, dnames, effectvars = c("effectX1","effectX2","effect
 plotly_error_by_design_2(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 103)
 
 ```
-Positive rates ($\alpha = .05$) for the **interaction effect $X_1 \times X_2$** as a function of the magnitudes $a_{1}$ and $a_{2}$ of the main effects ($n=20$). *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction effect $X_1 \times X_2$** as a function of the magnitudes $a_{1}$ and $a_{2}$ of the main effects ($n=20$). *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 ### Conclusion
@@ -234,7 +234,7 @@ df <- reshape_by_design(df, dnames, effectvars = c("effectX1","effectX2","effect
 plotly_error_by_design_2(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 103)
 
 ```
-Positive rates ($\alpha = .05$) for the **interaction effect $X_1 \times X_2$** as a function of the magnitudes $a_{1}$ and $a_{2}$ of the main effects ($n=20$). *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction effect $X_1 \times X_2$** as a function of the magnitudes $a_{1}$ and $a_{2}$ of the main effects ($n=20$). *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 ### Conclusion
@@ -307,7 +307,7 @@ The results are shown in @fig-interactions-main-3. None of the methods maintain 
 df <- readly_data(prefix, alpha, effectType = 6, distributions, dnames)
 plotly_error(df, xlab = "magnitude of interaction effect", ytitle = 'Positives (%)', var = "rateX2", xvar = "effectX1X2", max = 104)
 ```
-Positive rates ($\alpha = .05$) for the **main effect of $X_2$** as a function of the magnitudes $a_1 = a_{12}$ of a combined main effect on $X_1$ and an interaction effect $X_1 \times X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $a_{2} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **main effect of $X_2$** as a function of the magnitudes $a_1 = a_{12}$ of a combined main effect on $X_1$ and an interaction effect $X_1 \times X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_2 = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 ### Conclusion
@@ -358,7 +358,7 @@ df <- readly_data(prefix, alpha, 0, distributions, dnames, methods = methods)
 plotly_error(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 105, cbPalette = palette, symbols = symbols)
 
 ```
-Type I error rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Type I error rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$. *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 ### Conclusion
@@ -498,7 +498,7 @@ df <- read_data(prefix, alpha, effectType = 0, distributions, methods = methods)
 df <- reshape_by_design(df, dnames, effectvars = c("effectX1","effectX2","effectX1X2"))
 plotly_error_by_design_3(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 104, nticks=8, cbPalette = palette)
 ```
-Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$  ($n = 20$). *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$  ($n = 20$). *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 **Power: Main effects**. We evaluate the power of the four methods and examine how it is affected by the presence of a main effect on the other factor. As shown in @fig-ATS-power-main-X1 and @fig-ATS-power-main-X2, INT globally emerges as the most powerful method, while RNK and ATS exhibit very similar patterns. We confirm that the power of PAR is poor under the log-normal distribution, and we further observe that its power also declines under the exponential distribution as the magnitude of the effect on the other factor increases.
@@ -602,7 +602,7 @@ df <- read_data(prefix, alpha, effectType = 0, distributions, methods = methods)
 df <- reshape_by_design(df, dnames, effectvars = c("effectX1","effectX2","effectX1X2"))
 plotly_error_by_design_2(df, xlab = "magnitude of main effects", ytitle = 'Positives (%)', var = "rateX1X2", xvar = "effectX1", max = 104, nticks=8, cbPalette = palette)
 ```
-Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$ ($n = 20$). *Note: These values correspond to Type I error rates under the null hypothesis $a_{12} = 0$; alternative definitions of the null hypothesis may lead to different results.* 
+Positive rates ($\alpha = .05$) for the **interaction** $X_1 \times X_2$ as a function of the magnitudes $a_1 = a_2$ of the main effects of $X_1$ and $X_2$ ($n = 20$). *Note: These values correspond to Type I error rates under the null hypothesis $H_0: a_{12} = 0$. Alternative definitions of the null hypothesis may lead to different interpretations of these results.* 
 :::
 
 **Power: Main effects**. We examine how power is affected by increasing the magnitude of the effect on the second factor. As shown in @fig-vdWaerden-power-main-X1 and @fig-vdWaerden-power-main-X2, the power of all methods decreases, but KWF and VDW appear especially problematic under the between-subjects design (across all distributions) and the mixed design (for the log-normal and exponential distributions). INT once again emerges as the best-performing method.

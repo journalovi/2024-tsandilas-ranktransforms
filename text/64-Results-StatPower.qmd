@@ -1,11 +1,7 @@
 ### Statistical power {#power}
-We evaluate the statistical power of the four methods across the three two-factor designs for $n = 20$ and $\alpha = .05$. We emphasize that, because there is a trade-off between Type I and Type II errors, high power may simply reflect an inflated Type I error rate. We therefore expect ART to exhibit higher power in scenarios where it inflates Type I error rates.
+We evaluate the statistical power of the four methods across the three two-factor designs for $n = 20$ and $\alpha = .05$. When comparing statistical power across methods, it is important to take into account their ability to control Type I error rates. A method may appear more powerful simply because it is more likely to reject null hypotheses, even when they are true. Thus, any power advantage observed for ART in scenarios where it inflates Type I error rates should be interpreted with caution.
 
-<!--
-Since a main effect on $X_1$ inflates ART's Type I error rates for $X_2$ and for their interaction (see previous sections), we focus on single-effect scenarios.
--->
-
-**Main effects**. We begin by varying the magnitude of the effect on $X_1$ from $a_1 = 0$ to $a_1 = 8$, while measuring the power to detect the main effect of $X_2$, with $a_2 = 0.5$. We also set $a_{12}=0$. This configuration allows us to observe clear power patterns across methods. @fig-power-main-X1-confounding presents the results.
+**Main effects**. We begin by varying the magnitude of the main effect of $X_1$ from $a_1 = 0$ to $a_1 = 8$, while measuring the power to detect the main effect of $X_2$, with $a_2 = 0.5$ and $a_{12} = 0$. This configuration allows us to investigate how the presence of another experimental effect influences the power of each method. @fig-power-main-X1-confounding presents the results.
 
 ::: {#fig-power-main-X1-confounding}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -21,14 +17,16 @@ df <- reshape_by_design(df, dnames, effectvars = c("effectX1","effectX2","effect
 
 plotly_error_by_design_2(df, xlab = "magnitude of main effect (other factor)", var = "rateX2", xvar = "effectX1", ytitle ="Power (%)", max = 104, nticks=6)
 ```
-Power ($\alpha = .05$) for detecting the **main effect of $X_2$** ($a_2 = 0.5$) as a function of the magnitude of effect $a_1$ of the main effect of $X_1$ ($n=20$).
+Power ($\alpha = .05$) for detecting the **main effect of $X_2$** ($a_2 = 0.5$) as a function of the magnitude $a_1$ of the main effect of $X_1$ ($n=20$).
 :::
 
-The results are consistent across designs. We observe that ART’s power increases markedly as the effect of $X_1$ grows. As discussed earlier, however, this apparent advantage is accompanied by an increase in Type I error rates, indicating a confounding of effects. A higher Type I error rate does not necessarily translate into greater power. For example, under the log-normal distribution in the $4 \times 3$ within-subjects design, ART shows lower power than INT when $a_1 \leq 1$, despite its Type I error rates reaching up to $20\%$ in these scenarios (see @fig-ratio-main).
+The observed patterns are similar across designs. ART's power increases markedly as the main effect of $X_1$ grows. As demonstrated in our earlier experiments, however, this apparent advantage is accompanied by an increase in Type I error rates for $X_2$, reflecting ART's tendency to confound experimental effects. Moreover, higher Type I error rates do not necessarily translate into greater power. For example, for the log-normal distribution in the $4 \times 3$ within-subjects design, ART exhibits lower power than INT when $a_1 \leq 1$, despite its Type I error rates reaching up to $20%$ under these conditions (see @fig-ratio-main).
 
-The power of PAR, RNK, and INT is also affected by increases in $a_1$, but in the opposite direction. PAR, in particular, shows substantially lower power under the log-normal distribution, with performance deteriorating further as $a_1$ increases. Its power also declines under the exponential distribution. RNK, in turn, exhibits a significant loss of power as $a_1$ increases under the Poisson and binomial distributions, while this effect is less pronounced for INT. Finally, PAR, RNK, and INT all exhibit a comparable loss of power under the ordinal scale. However, this pattern appears to stem less from the methods themselves than from how the ordinal thresholds are defined, based on the overall standard deviation of the latent variable. As larger values of $a_1$ increase the variance, the fixed number of discrete levels in the ordinal scale becomes insufficient to capture finer variation in $X_2$, leading to an apparent loss of power. This also helps explain why the gain in ART's power is more limited here than what is observed under other non-normal distributions.
+The power of PAR, RNK, and INT is also affected by increases in $a_1$, but generally in the opposite direction. PAR, in particular, exhibits substantially lower power for the log-normal distribution, with power decreasing further as $a_1$ increases. Its power also declines for the exponential distribution. RNK, in turn, exhibits a substantial loss of power as $a_1$ increases for the Poisson and binomial distributions, whereas this loss is less pronounced for INT.
 
-We next evaluate the methods' power to detect an effect on $X_1$, while keeping all other effects at zero to avoid confounding. Specifically, we vary the parameter $a_1$ over the range $0.2$ to $0.8$. Depending on the experimental design, this range allows us to simulate both low-power settings (e.g., power below $30\%$) and high-power settings (e.g., power above $80\%$). @fig-power-main-1 presents the results. In many configurations, differences in power across methods are relatively modest. To facilitate comparison, we therefore also report method rankings; readers are encouraged to interact with the figures for precise power estimates. 
+Finally, PAR, RNK, and INT exhibit a comparable loss of power for ordinal data. This pattern appears to stem largely from the way the ordinal thresholds are defined, based on the overall standard deviation of the latent variable. As larger values of $a_1$ increase the overall dispersion of the latent responses, the resolution of the ordinal scale becomes coarser relative to the effect of $X_2$. Consequently, the discretization of the latent responses may obscure this effect, reducing the power of the statistical tests. This may also explain why the increase in ART's power is less pronounced here than for other non-normal distributions.
+
+We next evaluate the methods' power to detect the main effect of $X_1$ while keeping all other population effects at zero, thereby eliminating the influence of other experimental effects. Specifically, we vary the parameter $a_1$ over the range $0.2$ to $0.8$. Depending on the experimental design, this range allows us to simulate both low-power settings (e.g., power below $30%$) and high-power settings (e.g., power above $80%$). @fig-power-main-1 presents the results. In many configurations, differences in power across methods are relatively modest. To facilitate comparison, we also provide rankings of the methods based on their power. Readers can interact with the figures to explore the power estimates in greater detail.
 
 ::: {#fig-power-main-1}
 <div id="plot-power-1.1">
@@ -61,9 +59,9 @@ plotly_power_by_design(df, xlab = "magnitude of main effect (same factor)", var 
 Power ($\alpha = .05$) for detecting the **main effect of $X_1$** as a function of its magnitude $a_1$, with $n=20$.
 :::
 
-PAR achieves the highest power under the normal and exponential distributions, but performs substantially worse under the log-normal distribution. ART appears advantageous for small effects under the log-normal, binomial, and ordinal distributions; however, this apparent benefit is likely driven by inflated Type I error rates in these settings rather than genuine sensitivity. As $a_1$ increases, this advantage diminishes, and ART ultimately becomes the least powerful method. Finally, INT consistently outperforms RNK and ranks among the most powerful methods across all conditions, indicating greater stability across distributions.
+PAR achieves the highest power for the normal and exponential distributions but exhibits substantially lower power for the log-normal distribution. ART appears advantageous for small effects under the log-normal, binomial, and ordinal distributions. However, this apparent advantage should be interpreted in light of its inflated Type I error rates in these settings. As $a_1$ increases, this advantage diminishes, and ART ultimately becomes the least powerful method. Finally, INT consistently outperforms RNK and ranks among the most powerful methods across the tested conditions.
 
-@fig-power-main-2 presents the corresponding results for $X_2$, where we vary $a_2$ while keeping $a_1=0$. We observe similar overall patterns.
+@fig-power-main-2 presents the corresponding results for the main effect of $X_2$, where we vary $a_2$ while keeping $a_1 = a_{12} = 0$. We observe similar overall patterns.
 
 ::: {#fig-power-main-2}
 <div id="plot-power-2.1">
@@ -98,7 +96,7 @@ plotly_power_by_design(df, xlab = "magnitude of main effect (same factor)", var 
 Power ($\alpha = .05$) for detecting the **main effect of $X_2$** as a function of its magnitude $a_2$, with $n=20$. 
 :::
 
-**Interaction effects**. We conduct a similar analysis of interaction effects. We begin by varying the magnitude of the effect on $X_1$ from $a_1 = 0$ to $a_1 = 8$, while measuring the power to detect the interaction effect $X_1 \times X_2$, with $a_{12} = 1.25$. We set $a_2 =0$. @fig-power-interaction-confounding presents our results.
+**Interaction effects**. We conduct a similar analysis for interaction effects. We begin by varying the magnitude of the main effect of $X_1$ from $a_1 = 0$ to $a_1 = 8$, while measuring the power to detect the interaction $X_1 \times X_2$, with $a_{12} = 1.25$ and $a_2 = 0$. @fig-power-interaction-confounding presents our results.
 
 ::: {#fig-power-interaction-confounding}
 ```{r, echo=FALSE, fig.height=3.3, fig.width = 9, warning=FALSE}
@@ -113,12 +111,12 @@ df <- reshape_by_design(df, dnames, effectvars = c("effectX1","effectX2","effect
 
 plotly_error_by_design_2(df, xlab = "magnitude of main effect (first factor only)", var = "rateX1X2", xvar = "effectX1", ytitle ="Power (%)", max = 104, nticks=6)
 ```
-Power ($\alpha = .05$) for detecting the **interaction effect $X_1 \times X_2$** ($a_{12} = 1.25$) as a function of the magnitude of effect $a_1$ of the main effect of $X_1$ ($n=20$).
+Power ($\alpha = .05$) for detecting the **interaction effect $X_1 \times X_2$** ($a_{12} = 1.25$) as a function of the magnitude $a_1$ of the main effect of $X_1$ ($n=20$).
 :::
 
-The observed patterns are similar to those for the main effects (see @fig-power-main-X1-confounding). We now observe a more pronounced deterioration in RNK's performance across all distributions under the within-subjects design. Once again, ART's apparent advantage should be interpreted with caution, as it coincides with substantial inflation of Type I error rates under these conditions. PAR's performance for certain distributions should also be interpreted carefully, given its unstable Type I error rates (e.g., see @fig-ratio-interaction-1).
+The observed patterns are similar to those for main effects (see @fig-power-main-X1-confounding). However, we observe a more pronounced loss of power for RNK across all distributions in the within-subjects design. Once again, ART's apparent power advantage should be interpreted with caution, as it is accompanied by substantial inflation of Type I error rates under the corresponding null conditions. Similar caution is needed when interpreting PAR's power for distributions under which it inflates Type I error rates (e.g., see @fig-ratio-interaction-1).
 
-Finally, we examine the methods' power for detecting interactions when both main effects are null. We vary the magnitude of the interaction effect $X_1 \times X_2$ by adjusting the parameter $a_{12}$ over the range $0.5$ to $2.0$, and measure the corresponding power. The results, summarized in @fig-power-interaction, are consistent with the patterns observed for main effects. 
+Finally, we examine the methods' power to detect interactions when both main effects are null ($a_1 = a_2 = 0$). We vary the magnitude of the interaction $X_1 \times X_2$ by adjusting the parameter $a_{12}$ over the range $0.5$ to $2.0$. The results, presented in @fig-power-interaction, are consistent with the patterns observed for main effects.
 
 ::: {#fig-power-interaction}
 <div id="plot-power-3.1">
@@ -153,4 +151,4 @@ plotly_power_by_design(df, xlab = "magnitude of interaction effect", var = "rank
 Power ($\alpha = .05$) for detecting the **interaction effect $X_1 \times X_2$** as a function of its magnitude $a_{12}$, with $n=20$.
 :::
 
-Overall, there is no clear winner. PAR shows poor power under log-normal distributions, while INT consistently outperforms RNK. Moreover, ART provides no substantial power advantage, despite its inflated Type I error rates in some of these settings, such as binomial distributions.
+Overall, no method consistently achieves the highest power across all distributions and experimental designs. PAR exhibits particularly low power for log-normal distributions, while INT consistently outperforms RNK. ART offers no substantial power advantage overall, despite its inflated Type I error rates in several of the tested settings. Taken together with our earlier findings on Type I error rates, these results suggest that INT offers a better balance between statistical power and Type I error control than the other rank transformation methods evaluated.

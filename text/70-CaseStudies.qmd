@@ -11,18 +11,18 @@ Their design has two particularities. First, the response variable is binary (De
 
 In their ART model, the authors treated the participant identifier and the task identifier as random effects. We could re-run their analysis to replicate the results presented in Table 1 [@Martin:2023]. We extended the analysis by fitting a linear mixed-effects model (LMER function) without any transformation (PAR). When responses are binary, RNK and INT do not alter the data, leading to results that coincide with those of PAR. 
 
-Below, we present the *p*-values obtained from each method:
+Below, we present the *p*-values obtained from each method, where for both methods we conduct Type III hypothesis tests using the Kenward–Roger approximation for the denominator degrees of freedom:
 
 |  | ART | PAR |
 |------|-----|-----|
-| Type | $.92$ | $.016$ |
+| Type | $.92$ | $.018$ |
 | Distance | $.031$ | $.12$ |
-| Complexity | $.023$ | $.0027$ |
-| Type $\times$ Distance | $.71$ | $.13$ |
-| Type $\times$ Complexity | $.00077$ | $.0039$ |
-| Distance $\times$ Complexity | $.0011$ | $.0029$ | 
-| Type $\times$ Distance $\times$ Complexity | $.00055$ | $.00016$ |
-: *p*-values keeping two significant digits - Type III hypothesis tests {.sm}
+| Complexity | $.023$ | $.0029$ |
+| Type $\times$ Distance | $.71$ | $.14$ |
+| Type $\times$ Complexity | $.00077$ | $.0042$ |
+| Distance $\times$ Complexity | $.0011$ | $.0031$ | 
+| Type $\times$ Distance $\times$ Complexity | $.00055$ | $.00017$ |
+: *p*-values rounded to two significant digits - Type III hypothesis tests {.sm}
 
 There are notable differences between the results obtained from the two methods, but it is important to note that the aforementioned *p*-values are outcomes of Type III hypothesis tests. While these tests are deemed more suitable for unbalanced data when interaction effects emerge, their use remains a subject of debate [@Smith:2022], and some experts argue that interpreting main effects in the presence of interactions may not be meaningful [@Hector:2010]. Thus, the presence of interactions in the above unbalanced design complexifies the detection and interpretation of main effects. In this specific case, the authors decided to create partial models with two factors each time to further evaluate contrasts, and interestingly, they now used t-tests instead of ART.   
 
@@ -64,7 +64,7 @@ We observe that ART exhibits significant challenges with such binary data, as it
 
 Clearly, ART is completely inappropriate when responses are binary. In contrast, parametric ANOVA demonstrates an excellent behavior even when the success (or error) rate is as low as $6\%$. 
 
-A more adapted approach for this type of data would be to use a generalized linear model (GLMER) with a *binomial link function*, which essentially performs a logistic regression. We expect such models to exhibit stronger predictive power than regular linear models and support a more appropriate interpretation of interaction effects. However, their use requires additional steps, such as comparing alternative models using various criteria [@Bolker2009glm], so we do not include them in our evaluation here but present an analysis scenario in our [supplementary materials](https://www.journalovi.org/2024-tsandilas-ranktransforms/supplementary/examples-case-studies/7-Case-studies/Martin-et-al-23/Martin-et-al-23.html).
+A more appropriate approach for this type of data is to use a generalized linear mixed-effects model (*glmer*) with a binomial response distribution and a logit link function. Such a model explicitly accounts for the binary nature of the responses and allows experimental effects to be interpreted on the log-odds scale. Its use requires careful consideration of the model specification and assessment of model adequacy [@Bolker2009glm]. Although we do not include such models in our systematic evaluation, we present an example of this approach in our [supplementary materials](https://www.journalovi.org/2024-tsandilas-ranktransforms/supplementary/examples-case-studies/7-Case-studies/Martin-et-al-23/Martin-et-al-23.html).
 
 ### Likert items 
 
@@ -85,7 +85,7 @@ Thus, the authors found supportive statistical evidence for both main effects an
 | Coupling | $3.2 \times 10^{-19}$ | $4.9 \times 10^{-18}$ | $9.5 \times 10^{-20}$ | $5.4 \times 10^{-19}$ |
 | Perspective | $.0016$ | $.20$ | $.25$ | $.29$ |
 | Coupling $\times$ Perspective | $.015$ | $.78$ | $.90$  | $.95$ |
-: *p*-values keeping two significant digits {.sm}
+: *p*-values rounded to two significant digits {.sm}
 
 All four methods agree that there is strong evidence about the effect of Coupling. Nevertheless, the results of PAR, RNK, and INT for the effects of Perspective and Coupling $\times$ Perspective do not support the authors' conclusions. The discrepancy between the $p$-values returned by these methods and the $p$-values of ART is striking. 
 
@@ -122,23 +122,22 @@ fit_ownership <- brm(
 )
 ```
 
-Notice that we do not use informative priors in the above model, although this is possible. For an extensive discussion about why using a Bayesian framework for this type of analysis, we refer interested readers to @Liddell:2018. @Burkner:2019 provide an excellent introductory tutorial to this approach. Its main shortcoming is the substantial computational resources it demands, whereas fitting a model with the frequentist approach is extremely fast. 
+We use the default prior distributions provided by *brms*, although researchers can also incorporate prior knowledge into their models. For an extensive discussion of the benefits of using a Bayesian framework for this type of analysis, we refer interested readers to @Liddell:2018. @Burkner:2019 provide an excellent introductory tutorial to this approach. One practical disadvantage of the Bayesian approach is its computational cost, whereas fitting the corresponding model with the frequentist approach is considerably faster.
 
-Below, we present parameter estimates from the two methods, where brackets represent either $95\%$ confidence intervals (frequentist method), or $95\%$ credible intervals (Bayesian method):
+Below, we present estimates of the regression coefficients obtained with the two methods, using equidistant thresholds for the frequentist model and flexible thresholds for the Bayesian model. Brackets represent either $95%$ confidence intervals (frequentist method) or $95%$ credible intervals (Bayesian method):
 
 | | Frequentist [@Christensen2023ordinal] | Bayesian [@Burkner:2019] |
 |-----|-----|------|
-| Coupling (Coupled $-$ Uncoupled) | $-1.85$ $[-2.46, -1.24]$ | $-1.95$ $[-2.58, -1.35]$  |
-| Perspective (1P $-$ 2P) |  $\quad 0.29$ $[-0.37, 0.94]$  | $\quad 0.28$ $[-0.39, 0.95]$ |
-| Coupling $\times$ Perspective | $-0.11$ $[-0.93, 0.70]$| $-0.09$ $[-0.89, 0.75]$ |
-: Effect estimates and their $95\%$ confidence or credible intervals. They are expressed as standard deviations of the latent variable {.sm}
+| Coupling (Coupled $-$ Uncoupled) | $-1.85$ $[-2.46, -1.24]$ | $-1.93$ $[-2.55, -1.34]$  |
+| Perspective (1P $-$ 2P) |  $\quad 0.29$ $[-0.37, 0.94]$  | $\quad 0.30$ $[-0.38, 0.98]$ |
+| Coupling $\times$ Perspective | $-0.11$ $[-0.93, 0.70]$| $-0.12$ $[-0.93, 0.71]$ |
+: Effect estimates and their $95%$ confidence or credible intervals, expressed in units of the residual standard deviation of the underlying continuous latent variable. {.sm}
 
+Interpreting these results requires special attention, as the above estimates do not refer to the observed ordinal scale of measurements. Rather, they quantify effects in units of the residual standard deviation of the underlying continuous latent variable. Both methods yield very similar estimates. In particular, the estimated effect of Coupling is large, with both intervals lying well below zero. In contrast, the intervals for the coefficients associated with Perspective and the interaction term both include zero.
 
-Interpreting these results requires special attention, as the above estimates do not refer to the observed ordinal scale of measurements. All effects are expressed in standard deviation units over the latent variable, so they are analogous to Cohen's $d$ standardized effect sizes. The above results suggest that participants' sense of ownership was $1.85$ (or $1.95$) standard deviations lower in the Coupled condition, where standard deviations refer to the continuous latent scale of sense of ownership. 
+Given our factor coding, the coefficient for Perspective represents its effect in the Uncoupled condition. To assess the main effect of Perspective, we also estimate the contrast between its two levels, averaging over both levels of Coupling. The estimated contrast (1P $-$ 2P) is $0.23$ with the frequentist approach ($p = 0.27$) and $0.24$ with the Bayesian approach, with a $95%$ credible interval of $[-0.18, 0.66]$. Thus, neither approach provides clear statistical evidence for a main effect of Perspective or an interaction between the two factors.
 
-The whole $95\%$ CI for both methods is far below zero, which means that there is overwhelming evidence that this effect is strong. In contrast, we observe that the intervals for Perspective and the interaction term extend from negative to positive values. Thus, there is no sufficient statistical evidence for these effects. If we subsequently conduct a likelihood-ratio test with alternative models, the simpler model with ```formula = ownership ~ Coupling + (1|Dyad/Participant)``` will be the winning one.
-
-These results are consistent with the results of our *lmer* models using PAR, RNK, and INT. In conclusion, using ART to analyze these data is problematic. Here, the presence of a strong effect on the first factor seems to make ART sensitive in detecting other non-existent effects (or perhaps in amplifying tiny effects). 
+These results are consistent with those of our linear mixed-effects models using PAR, RNK, and INT. In contrast, ART provides statistical evidence for additional effects that are not supported by any of the alternative analyses. This pattern is consistent with our simulation experiments, which demonstrate ART's difficulties in analyzing ordinal responses, as well as its tendency to confound experimental effects. Both the discrete nature of the responses and the presence of a strong effect of Coupling may contribute to ART's detection of nonexistent effects or amplification of weak effects.
 
 ### Likert scales
 
@@ -148,42 +147,42 @@ Other authors have used ART to analyze Likert scales that group several items to
 
 - *Feedback type*. Feedback was either *continuous* or *revision*-based (provided at the end of the task to help participants revise). 
 
-The authors collected responses from 147 participants through the Amazon Mechanical Turk Service. They analyzed a range of measures, but here we focus on their analysis of participants' responses to the Situational Motivation Scale (SIMS) [@Blanchard_SIMS:2000]. The scale consists of four subscales (intrinsic motivation, identified regulation, external regulation, and amotivation), where each contains four 7-level Likert items. For each subscale, the authors conducted an ANOVA using ART on the average score. Below, we present the results of the same analysis with all four methods for intrinsic motivation and identified regulation:
+The authors collected responses from 147 participants through Amazon Mechanical Turk. They analyzed a range of measures, but here we focus on their analysis of participants' responses to the Situational Motivation Scale (SIMS) [@Blanchard_SIMS:2000]. The scale consists of four subscales (intrinsic motivation, identified regulation, external regulation, and amotivation), each containing four 7-level Likert items. For each subscale, the authors averaged the four item scores for each participant and conducted an ANOVA using ART. Below, we present the results of our analyses using all four methods for intrinsic motivation and identified regulation. As the number of participants varies across experimental conditions, we use Type III ANOVA tests for all four methods:
 
 |  | ART | PAR | RNK | INT |
 |------|-----|-----|-----|-----|
-| Gamification | $.0057$ $(0.07)$| $.010$ $(0.06)$| $.0058$ $(0.07)$| $.0062$ $(0.07)$|
-| Feedback | $.77$ | $.59$ | $.56$ | $.55$ |
+| Gamification | $.0057$ $(0.07)$| $.012$ $(0.06)$| $.0065$ $(0.07)$| $.0074$ $(0.07)$|
+| Feedback | $.77$ | $.61$ | $.59$ | $.55$ |
 | Gamification $\times$ Feedback | $.94$ | $.69$ | $.94$  | $.86$ |
-: Intrinsic motivation: *p*-values keeping two significant digits (partial $\eta^2$ in parentheses when $p < .05$) {.sm}
+: Intrinsic motivation: *p*-values rounded to two significant digits (partial $\eta^2$ in parentheses when $p < .05$) {.sm}
 
 |  | ART | PAR | RNK | INT |
 |------|-----|-----|-----|-----|
-| Gamification | $.019$ $(0.05)$ | $.011$ $(0.06)$ | $.013$ $(0.06)$ | $.0085$ $(0.07)$|
-| Feedback | $.55$ | $.74$ | $.42$ | $.55$ |
+| Gamification | $.019$ $(0.05)$ | $.010$ $(0.06)$ | $.014$ $(0.06)$ | $.0088$ $(0.06)$|
+| Feedback | $.55$ | $.76$ | $.43$ | $.56$ |
 | Gamification $\times$ Feedback | $.99$ | $.86$ | $.98$  | $.93$ |
-: Identified regulation: *p*-values keeping two significant digits (partial $\eta^2$ in parentheses when $p < .05$) {.sm}
+: Identified regulation: *p*-values rounded to two significant digits (partial $\eta^2$ in parentheses when $p < .05$) {.sm}
 
-Overall, differences between the results of the four methods are reasonably small and support the authors' conclusions. We omit results for external regulation and amotivation for which all *p*-values are greater than $.05$ --- again, results are consistent among the four methods. 
+Overall, the four methods yield similar p-values and effect size estimates, supporting the authors' conclusions regarding the main effect of Gamification. None of the methods provides statistical evidence for a main effect of Feedback or an interaction between the two factors. We omit the results for external regulation and amotivation, for which all *p*-values are greater than $.05$ across the four methods. Thus, unlike in the previous two case studies, ART yields results consistent with those of the other three methods.
 
-In many situations, the above methods will behave correctly and produce similar results. However, it is difficult to know in advance when problems will arise. In a different experiment, @Siestrup:2023 investigated how different types of modifications in video sequences describing a story affect people's episodic memory. The experiment included a rating task, asking participants to rate how much the storyline of modified episodes deviated from an original version (from $1 = 0\%$ different to $6 = 100\%$ different). The authors used ART to analyze aggregated scores from multiple ratings per condition. Below, we present the results of our re-analysis with the four different methods:
+Although the four methods can produce very similar results, as illustrated by the previous example, it is difficult to anticipate when substantial discrepancies will arise. In a different experiment, @Siestrup:2023 investigated how different types of modifications in video sequences depicting a story affect people's episodic memory. The experiment included a rating task, asking participants to rate how much the storyline of modified episodes deviated from an original version (from $1 = 0%$ different to $6 = 100%$ different). The authors used ART to analyze scores obtained by averaging multiple ratings per experimental condition for each participant. Below, we present the results of our reanalysis using the four methods:
 
 |  | ART | PAR | RNK | INT |
 |------|-----|-----|-----|-----|
 | Version | $4.5 \times 10^{-20}$ | $2.7 \times 10^{-30}$ | $4.7 \times 10^{-20}$ | $2.0 \times 10^{-17}$ |
 | Modification | $.034$ | $.11$ | $.23$ | $.40$ |
 | Version $\times$ Modification | $.19$ | $.17$ | $.18$  | $.058$ |
-: *p*-values keeping two significant digits {.sm}
+: *p*-values rounded to two significant digits {.sm}
 
-We see now that results from different methods can lead to different conclusions. In particular, the authors' statement that *"modified videos that had already been presented during the fMRI session received lower story-change ratings than those that had been presented in the original version before"* [@Siestrup:2023], based on the observed effect of the second factor (Modification), is only supported by their analysis with ART. Effect size estimates for this factor also vary among methods, although their wide confidence intervals indicate that those estimates are highly uncertain: 
+We see now that the four methods can lead to different conclusions. In particular, ART is the only method that provides statistically significant evidence for an effect of Modification, on which the authors base their statement that *"modified videos that had already been presented during the fMRI session received lower story-change ratings than those that had been presented in the original version before"* [@Siestrup:2023]. Effect size estimates for this factor also vary considerably across methods. ART yields the largest estimate and is the only method for which the lower bound of the one-sided $95%$ confidence interval is greater than zero:
 
 |  | ART | PAR | RNK | INT |
 |------|-----|-----|-----|-----|
 | partial $\eta^2$| $0.12$ $[.01, 1.0]$ | $0.07$ $[.00, 1.0]$| $0.04$ $[.00, 1.0]$| $0.02$ $[.00, 1.0]$|
-: effect size estimates for Modification and their $95\%$ confidence intervals {.sm}
+: Partial $\eta^2$ estimates for Modification and their one-sided $95%$ confidence intervals {.sm}
 
-**Ordered probit models.** Alternatively, we can use ordered probit models [@Burkner:2019;@Christensen2023ordinal], as we did for the analysis of individual Likert items. To this end, we do not average the individual Likert items of the scale but treat instead items and participants as a random effects. For example, to analyze participants' responses for intrinsic motivation [@Karolus:2023], we can use the following formula: 
+**Ordered probit models.**  As an alternative to analyzing aggregated Likert scores, we can use ordered probit models [@Burkner:2019;@Christensen2023ordinal], as we did for the analysis of individual Likert items. Rather than averaging responses across items, we model the individual ordinal responses directly, including random intercepts for both items and participants. For example, returning to the analysis of intrinsic motivation in the study of @Karolus:2023, we can use the following model formula:
 
-```formula = intrinsic_motivation ~ 1 + Gamification:Feedback + (1|Item) + (1|Participant)```
+```formula = intrinsic_motivation ~ 1 + Gamification * Feedback + (1|Item) + (1|Participant)```
 
-Interested readers can refer to our supplementary material for additional details.
+The results of this analysis are consistent with those obtained using the four methods on the aggregated scores. Furthermore, unlike in our analysis of the data of @Rosso:2023, allowing flexible rather than equidistant thresholds significantly improves model fit. Interested readers can refer to our [supplementary materials](https://github.com/journalovi/2024-tsandilas-ranktransforms/tree/main/supplementary/examples-case-studies/7-Case-studies) for additional details.

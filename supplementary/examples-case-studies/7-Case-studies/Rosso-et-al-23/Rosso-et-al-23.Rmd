@@ -11,13 +11,13 @@ knitr::opts_chunk$set(echo = TRUE)
 We detail here our analysis of the dataset of [Rosso et al. (2023)](https://doi.org/10.1016/j.isci.2023.108099) presented in our article as a case study. 
 
 ### Context
-Rosso et al. (2023) conducted a body-swap experiment, where pairs participants (“dyads”) performed a joint-finger tapping task under four different conditions, structured under two different factors:
+Rosso et al. (2023) conducted a body-swap experiment, in which pairs of participants ("dyads") performed a joint finger-tapping task under four different conditions, structured according to two factors:
 
 - *Coupling.* Participants saw either their own hand (Coupled) or their partner’s hand (Uncoupled).
 
 - *Perspective.* Participants saw the hand from a first-person (1P) perspective or from a second-person perspective (2P).
 
-Overall, the experiment was structured as a within-participants design with 38 participants (19 dyads). The authors investigated numerous measures. Here, we only revisit their analysis of the sense of ownership of the visually perceived hand, for which they used ART (Page 10). The variable was measured through a self-reported scale with five levels (1 to 5). 
+Overall, the experiment was structured as a $2 \times 2$ within-subjects design with 38 participants (19 dyads). The authors investigated numerous measures. Here, we revisit only their analysis of the sense of ownership of the visually perceived hand, for which they used ART (p. 10). The variable was measured using a self-reported ordinal scale with five levels (1 to 5).
 
 ### Reading the dataset
 We start by reading the [data provided by the authors](TapSwap_all-Individual.xlsx): 
@@ -50,8 +50,10 @@ The authors used ART to conduct their analysis using the following model:
 
 ```{r, warning=FALSE}
 library(ARTool)
-artmodel_original = art(Ownership_visuotactile ~  Coupling + Perspective + Coupling:Perspective, 
-                        data = ownership_data)
+artmodel_original = art(
+  Ownership_visuotactile ~  Coupling + Perspective + Coupling:Perspective, 
+  data = ownership_data
+)
 ``` 
 
 Their results were as follows:
@@ -63,11 +65,13 @@ anova(artmodel_original)
 Given these results, the authors report that they found statistically significant main effects of both ```Coupling``` and ```Perspective```, as well as a statistically significant interaction effect.  
 
 ### Analysis with a corrected ART model
-The above model does not take into consideration that responses from the same participant or from participants of the same dyad were not independent. A more correct model is the following one: 
+The above model does not account for the dependence between repeated responses from the same participant or between responses from participants belonging to the same dyad. We address this issue by including participant-specific random intercepts nested within dyads:
 
 ```{r, warning=FALSE}
-artmodel = art(Ownership_visuotactile ~  Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
-                        data = ownership_data)
+artmodel = art(
+  Ownership_visuotactile ~  Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
+  data = ownership_data
+)
 ``` 
 
 The results are now as follows:
@@ -76,10 +80,10 @@ The results are now as follows:
 anova(artmodel)
 ``` 
 
-We observe that $p$-values for all effects are now even smaller, so the conclusions do not change.
+We observe that $p$-values for all effects are now even smaller. Thus, accounting for the dependence between observations does not change the conclusions obtained with ART.
 
 ### Analysis with the other methods
-We also conduct the analysis with three other methods: PAR, RNK, and INT:
+We also conduct the analysis using three other methods: PAR, RNK, and INT. We retain the same model specification and, as with ART, conduct Type III hypothesis tests using the Kenward--Roger approximation for the denominator degrees of freedom:
 
 ```{r, warning=FALSE, message = FALSE}
 library(lmerTest)
@@ -89,19 +93,27 @@ int <- function(x){
     qnorm((rank(x) - 0.5)/length(x))
 }
 
-parmodel = lmer(Ownership_visuotactile ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
-                data = ownership_data)
-rnkmodel = lmer(rank(Ownership_visuotactile) ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
-                data = ownership_data)
-intmodel = lmer(int(Ownership_visuotactile) ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
-                data = ownership_data)
+parmodel = lmer(
+  Ownership_visuotactile ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
+  data = ownership_data
+)
 
-anova(parmodel)
-anova(rnkmodel)
-anova(intmodel)
+rnkmodel = lmer(
+  rank(Ownership_visuotactile) ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
+  data = ownership_data
+)
+
+intmodel = lmer(
+  int(Ownership_visuotactile) ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
+  data = ownership_data
+)
+
+anova(parmodel, type = 3, ddf = "Kenward-Roger")
+anova(rnkmodel, type = 3, ddf = "Kenward-Roger")
+anova(intmodel, type = 3, ddf = "Kenward-Roger")
 ``` 
 
-We observe a large discrepancy between the results of these methods and the results of ART. All other methods show no evidence for an effect of ```Perspective``` or an interaction effect.
+We observe substantial discrepancies between the results of these methods and those of ART. While all four methods provide strong statistical evidence for an effect of Coupling, only ART provides statistical evidence for an effect of ```Perspective``` and for an interaction between the two factors.
 
 ### Dealing with the design imbalance
 A single entry (out of 152) in the above dataset is missing. Could this imbalance justify ART's sensitivity? 
@@ -115,18 +127,30 @@ library(tidyverse)
 ownership_data_balanced <- ownership_data %>% 
   add_row(Dyad = factor(2), Subject = factor(22), Coupling = factor("Coupled"), Perspective = factor("1P")) %>%
   group_by(Coupling, Perspective) %>% 
-  mutate(across(3,~ ifelse(is.na(.),median(.,na.rm=TRUE), .)))
+  mutate(
+    Ownership_visuotactile = ifelse(
+      is.na(Ownership_visuotactile),
+      median(Ownership_visuotactile, na.rm = TRUE),
+      Ownership_visuotactile
+    )
+  ) %>%
+  ungroup()
 
-artmodel = art(Ownership_visuotactile ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
-               data = ownership_data_balanced)
-intmodel = lmer(int(Ownership_visuotactile) ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
-               data = ownership_data_balanced)
+artmodel = art(
+  Ownership_visuotactile ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
+  data = ownership_data_balanced
+)
+
+intmodel = lmer(
+  int(Ownership_visuotactile) ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject), 
+  data = ownership_data_balanced
+)
 
 anova(artmodel)
-anova(intmodel)
+anova(intmodel, type = 3, ddf = "Kenward-Roger")
 ``` 
 
-We observe that results only sligthly changle. ART's failure is not due to the imbalance caused by the missing observation.  
+We observe that the results change only slightly. Thus, the discrepancies between ART and INT persist even when the design is balanced.
 
 ### Ordered probit models - Frequentist approach
 We conduct an additional analysis using ordered probit models, which are more appropriate for this type of data. 
@@ -151,7 +175,21 @@ We can assess the 95% confidence intervals of the model parameters, as follows:
 confint(fit_clmm)
 ```
 
-The first four rows show the estimates for the thresholds of the ordinal scale. Note that all estimates are expressed in standard deviation units over the latent variable, so they are analogous to Cohen's $d$ standardized effect sizes. We observe that the intervals for Perspective and the interaction term extend from negative to positive values. Thus, there is no sufficient statistical evidence for these effects.
+The first four rows show the estimates of the thresholds of the ordinal scale. The regression coefficients are expressed in units of the residual standard deviation of the underlying continuous latent variable and can thus be interpreted as standardized effects on the latent scale.
+
+We observe that the confidence intervals for the coefficients associated with `Perspective` and the interaction term both include zero. However, given our factor coding, the coefficient for `Perspective` represents its effect in the Uncoupled condition. To assess the main effect of `Perspective` across both levels of `Coupling`, we use the `emmeans` package to estimate and compare marginal means on the latent scale:
+
+```{r, warning=FALSE, message=FALSE}
+library(emmeans)
+
+emmeans(
+  fit_clmm,
+  pairwise ~ Perspective,
+  mode = "latent"
+)
+```
+
+The comparison provides no statistically significant evidence for a main effect of `Perspective`. Thus, the results of the ordered probit model are consistent with those obtained using PAR, RNK, and INT, providing no statistical evidence for either a main effect of `Perspective` or an interaction between the two factors.
 
 In the above model, we used flexible thresholds, but we could also fit a model with equidistant thresholds as follows:
 ```{r, warning=FALSE, message = FALSE}
@@ -163,6 +201,12 @@ fit_clmm_equidistant <- clmm(
 )
 
 confint(fit_clmm_equidistant)
+
+emmeans(
+  fit_clmm_equidistant,
+  pairwise ~ Perspective,
+  mode = "latent"
+)
 ```
 
 The first row in the above output presents an estimate of the first threshold, while the second row presents an estimate of the distance between thresholds. We find that estimates of the three effects are similar to the ones we get with the previous model.
@@ -173,13 +217,15 @@ We can conduct a likelihood-ratio test to compare the two models:
 anova(fit_clmm, fit_clmm_equidistant)
 ```
 
-Keeping the simpler model with equidistant thresholds seems to be a better choice here. 
+The likelihood-ratio test does not provide statistical evidence that allowing flexible thresholds improves model fit. Thus, the simpler model with equidistant thresholds appears to be a reasonable choice for these data.
 
 ### Ordered probit models - Bayesian approach
 We can also opt for a Bayesian approach to conduct our analysis, following the tutorial of [Bürkner and Vuorre (2019)](https://osf.io/preprints/psyarxiv/x8swp):
 
 ```{r, warning=FALSE, message = FALSE, results='hide'}
 library(brms)
+
+seed = 1234
 
 fit_brms <- brm(
   formula = Ownership_visuotactile ~ Coupling + Perspective + Coupling:Perspective + (1|Dyad/Subject),
@@ -188,15 +234,37 @@ fit_brms <- brm(
 )
 ```
 
-Results are consistent with the results of the frequentist approach:
+The estimated effects and their 95% credible intervals are consistent with the results of the frequentist approach:
 ```{r, warning=FALSE, message = FALSE}
 summary(fit_brms)
 ```
 
-We can also plot *conditional effects* indicating the posterior mean estimates of the probability of each rating for each ```Perspective``` condition (1P vs. 2P):
+As with the frequentist approach, we can estimate and compare marginal means on the latent scale to assess the main effect of ```Perspective``` across both levels of ```Coupling```:
 
-```{r, warning=FALSE, message = FALSE}
-plot(conditional_effects(fit_brms, "Perspective", categorical = TRUE), theme = theme_bw()) 
+```{r, warning=FALSE, message=FALSE}
+emmeans(
+  fit_brms,
+  pairwise ~ Perspective,
+  mode = "latent"
+)
 ```
 
-The error bars represent 95% credible intervals. The plot allows to visually verify that there are no clear differences in participants' ratings between the two conditions.
+The 95% (highest posterior density or HPD) credible interval for the contrast between the two Perspective conditions includes zero. Thus, the Bayesian analysis is also consistent with the results of the frequentist approach.
+
+Finally, canplot *conditional effects*, showing the posterior mean estimates of the probability of each rating for the two ```Perspective``` conditions (1P vs. 2P), separately for the ```Coupled``` and ```Uncoupled``` conditions:
+
+```{r, warning=FALSE, message = FALSE}
+plot(
+  conditional_effects(
+    fit_brms,
+    effects = "Perspective",
+    conditions = data.frame(
+      Coupling = c("Uncoupled", "Coupled")
+    ),
+    categorical = TRUE
+  ),
+  theme = theme_bw()
+)
+```
+
+The error bars represent 95% credible intervals. These plots allow us to visually examine differences in the predicted distributions of ratings between the two ```Perspective``` conditions, separately for each level of ```Coupling```.

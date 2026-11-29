@@ -100,6 +100,9 @@ Each experiment concentrated on a unique combination of distributions, experimen
 ## Acknowledgements {.unnumbered}
 We express our gratitude to Pierre Dragicevic for introducing us to the concept of removable interactions [@Loftus:1978;@Wagenmakers:2012]. Additionally, we extend our thanks to Haiko Lüpsen for his invaluable assistance in correctly using his implementation of the multifactorial generalizations of the van der Waerden test, and the Kruskal-Wallis and Friedman tests. Finally, we are grateful to Sophie Siestrup and Daniel Martin for their responsiveness and for generously sharing their data with us. 
 
+## AI use disclosure {.unnumbered}
+We used generative AI tools, particularly ChatGPT, to improve the clarity of our writing, refine our mathematical notation, critically examine our arguments, and polish our responses to reviewers. During the major revision of our simulation experiments, ChatGPT also assisted us in deriving the analytical expressions for the location parameters presented in [Appendix II](appendix_II.html#mu), as well as in updating and checking the R code used to conduct the experiments. We reviewed and verified the AI-assisted contributions and take full responsibility for the content of this article.
+
 ## References {.unnumbered}
 
 ::: {#refs}
