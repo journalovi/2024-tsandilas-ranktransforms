@@ -124,18 +124,18 @@ fit_ownership <- brm(
 
 We use the default prior distributions provided by *brms*, although researchers can also incorporate prior knowledge into their models. For an extensive discussion of the benefits of using a Bayesian framework for this type of analysis, we refer interested readers to @Liddell:2018. @Burkner:2019 provide an excellent introductory tutorial to this approach. One practical disadvantage of the Bayesian approach is its computational cost, whereas fitting the corresponding model with the frequentist approach is considerably faster.
 
-Below, we present estimates of the regression coefficients obtained with the two methods, using equidistant thresholds for the frequentist model and flexible thresholds for the Bayesian model. Brackets represent either $95%$ confidence intervals (frequentist method) or $95%$ credible intervals (Bayesian method):
+Below, we present estimates of the regression coefficients obtained with the two methods, using equidistant thresholds for the frequentist model and flexible thresholds for the Bayesian model. Brackets represent either $95\%$ confidence intervals (frequentist method) or $95\%$ credible intervals (Bayesian method):
 
 | | Frequentist [@Christensen2023ordinal] | Bayesian [@Burkner:2019] |
 |-----|-----|------|
 | Coupling (Coupled $-$ Uncoupled) | $-1.85$ $[-2.46, -1.24]$ | $-1.93$ $[-2.55, -1.34]$  |
 | Perspective (1P $-$ 2P) |  $\quad 0.29$ $[-0.37, 0.94]$  | $\quad 0.30$ $[-0.38, 0.98]$ |
 | Coupling $\times$ Perspective | $-0.11$ $[-0.93, 0.70]$| $-0.12$ $[-0.93, 0.71]$ |
-: Effect estimates and their $95%$ confidence or credible intervals, expressed in units of the residual standard deviation of the underlying continuous latent variable. {.sm}
+: Effect estimates and their $95\%$ confidence or credible intervals, expressed in units of the residual standard deviation of the underlying continuous latent variable. {.sm}
 
 Interpreting these results requires special attention, as the above estimates do not refer to the observed ordinal scale of measurements. Rather, they quantify effects in units of the residual standard deviation of the underlying continuous latent variable. Both methods yield very similar estimates. In particular, the estimated effect of Coupling is large, with both intervals lying well below zero. In contrast, the intervals for the coefficients associated with Perspective and the interaction term both include zero.
 
-Given our factor coding, the coefficient for Perspective represents its effect in the Uncoupled condition. To assess the main effect of Perspective, we also estimate the contrast between its two levels, averaging over both levels of Coupling. The estimated contrast (1P $-$ 2P) is $0.23$ with the frequentist approach ($p = 0.27$) and $0.24$ with the Bayesian approach, with a $95%$ credible interval of $[-0.18, 0.66]$. Thus, neither approach provides clear statistical evidence for a main effect of Perspective or an interaction between the two factors.
+Given our factor coding, the coefficient for Perspective represents its effect in the Uncoupled condition. To assess the main effect of Perspective, we also estimate the contrast between its two levels, averaging over both levels of Coupling. The estimated contrast (1P $-$ 2P) is $0.23$ with the frequentist approach ($p = 0.27$) and $0.24$ with the Bayesian approach, with a $95\%$ credible interval of $[-0.18, 0.66]$. Thus, neither approach provides clear statistical evidence for a main effect of Perspective or an interaction between the two factors.
 
 These results are consistent with those of our linear mixed-effects models using PAR, RNK, and INT. In contrast, ART provides statistical evidence for additional effects that are not supported by any of the alternative analyses. This pattern is consistent with our simulation experiments, which demonstrate ART's difficulties in analyzing ordinal responses, as well as its tendency to confound experimental effects. Both the discrete nature of the responses and the presence of a strong effect of Coupling may contribute to ART's detection of nonexistent effects or amplification of weak effects.
 
@@ -174,12 +174,12 @@ Although the four methods can produce very similar results, as illustrated by th
 | Version $\times$ Modification | $.19$ | $.17$ | $.18$  | $.058$ |
 : *p*-values rounded to two significant digits {.sm}
 
-We see now that the four methods can lead to different conclusions. In particular, ART is the only method that provides statistically significant evidence for an effect of Modification, on which the authors base their statement that *"modified videos that had already been presented during the fMRI session received lower story-change ratings than those that had been presented in the original version before"* [@Siestrup:2023]. Effect size estimates for this factor also vary considerably across methods. ART yields the largest estimate and is the only method for which the lower bound of the one-sided $95%$ confidence interval is greater than zero:
+We see now that the four methods can lead to different conclusions. In particular, ART is the only method that provides statistically significant evidence for an effect of Modification, on which the authors base their statement that *"modified videos that had already been presented during the fMRI session received lower story-change ratings than those that had been presented in the original version before"* [@Siestrup:2023]. Effect size estimates for this factor also vary considerably across methods. ART yields the largest estimate and is the only method for which the lower bound of the one-sided $95\%$ confidence interval is greater than zero:
 
 |  | ART | PAR | RNK | INT |
 |------|-----|-----|-----|-----|
 | partial $\eta^2$| $0.12$ $[.01, 1.0]$ | $0.07$ $[.00, 1.0]$| $0.04$ $[.00, 1.0]$| $0.02$ $[.00, 1.0]$|
-: Partial $\eta^2$ estimates for Modification and their one-sided $95%$ confidence intervals {.sm}
+: Partial $\eta^2$ estimates for Modification and their one-sided $95\%$ confidence intervals {.sm}
 
 **Ordered probit models.**  As an alternative to analyzing aggregated Likert scores, we can use ordered probit models [@Burkner:2019;@Christensen2023ordinal], as we did for the analysis of individual Likert items. Rather than averaging responses across items, we model the individual ordinal responses directly, including random intercepts for both items and participants. For example, returning to the analysis of intrinsic motivation in the study of @Karolus:2023, we can use the following model formula:
 
